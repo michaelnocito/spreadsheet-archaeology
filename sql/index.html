@@ -23,6 +23,8 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+    gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'] });
     gtag('config', 'G-6C09BL3WH1');
   </script>
   <meta charset="UTF-8" />
@@ -30,13 +32,50 @@
   <meta name="color-scheme" content="light" />
   <title>Getting It Wrong Gets You There Faster — SQL</title>
   <meta name="description" content="A day-in-the-life data-analyst job sim for learning SQL. Train in the boot camp, then de-curse the Predecessor's inherited queries on the job. Getting it wrong gets you there faster." />
+  <link rel="canonical" href="https://michaelnocito.github.io/spreadsheet-archaeology/sql/">
   <link rel="stylesheet" href="styles.css" />
+<style>
+    /* site-standards plain v01 (2026-12-01): skip link, breadcrumb, site nav, privacy choices for non-Candy pages. Inherits the page's colors. */
+    .sn-skip{position:absolute;left:12px;top:-80px;z-index:1000;min-height:44px;box-sizing:border-box;padding:12px 16px;border-radius:999px;background:#fff;color:#111;font:700 15px/1.2 system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.3);text-decoration:none}
+    .sn-skip:focus{position:static;display:inline-block;margin:8px 16px}
+    #main:focus{outline:none}
+    main p a:not([class]){text-decoration:underline}
+    .sn-crumb ol{list-style:none;margin:0;padding:0;display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-size:14px;font-weight:700}
+    .sn-crumb a{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:inherit;text-decoration:none}
+    .sn-crumb a:hover{text-decoration:underline}
+    .sn-crumb [aria-current]{opacity:.85}
+    .sn-foot{margin:18px auto 0;padding:12px 0 0;border-top:1px solid rgba(128,128,128,.35);font-size:14px;max-width:100%}
+    .sn-foot ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px}
+    .sn-foot li a,.sn-foot li button{display:flex;align-items:center;min-height:44px;width:100%;padding:0 4px;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+    .sn-foot .sn-wide{grid-column:1/-1}
+    .sn-foot .sn-legal{margin:8px 4px 0;font-size:13px}
+    .sn-choices{margin:6px 0 4px;padding:14px;display:flex;flex-direction:column;gap:10px;border:1px solid rgba(128,128,128,.45);border-radius:14px;text-align:left}
+    .sn-choices[hidden]{display:none}
+    .sn-choices h3{margin:0;font-size:17px}
+    .sn-choices p{margin:0;font-size:14px;line-height:1.5}
+    .sn-choices a{color:inherit;text-decoration:underline}
+    .sn-switch{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;width:100%;padding:8px 12px;border:1px solid rgba(128,128,128,.45);border-radius:12px;background:none;color:inherit;font:inherit;font-weight:700;text-align:left;cursor:pointer}
+    .sn-switch .sn-knob{width:46px;height:28px;flex:none;border-radius:999px;background:#6b6b6b;position:relative}
+    .sn-switch .sn-knob::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}
+    .sn-switch[aria-checked="true"] .sn-knob{background:#17803a}
+    .sn-switch[aria-checked="true"] .sn-knob::after{left:21px}
+    .sn-foot a:focus-visible,.sn-foot button:focus-visible,.sn-crumb a:focus-visible,.sn-skip:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+    @media (max-width:340px){.sn-foot ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+    .topbar>.sn-crumb{flex-basis:100%;order:-1}
+    .topbar{flex-wrap:wrap}
+    .brand>a,.curriculum-btn,.brief-restart,.voice-toggle,#a-primary{min-height:44px}
+    .orient{max-width:100%;min-width:0}.progress-wrap,.progress{flex-wrap:wrap;min-width:0;max-width:100%}
+    .foot{flex-wrap:wrap}
+    .foot .sn-foot{flex-basis:100%;width:100%;text-align:left}
+</style>
 </head>
 <body>
+<a class="sn-skip" href="#main">Skip to content</a>
   <!-- Phase-aware orientation bar (both screens share it) -->
   <header class="topbar">
+    <div data-site-crumb></div>
     <div class="brand">
-      <a href="https://michaelnocito.github.io/" title="Back to Michael Nocito's portfolio" style="display:inline-flex;align-items:center;text-decoration:none;font-size:13px;font-weight:700;color:#52525B;white-space:nowrap;margin-right:2px;">←&nbsp;Home</a>
       <a href="../" title="Switch to the Excel track" style="display:inline-flex;align-items:center;text-decoration:none;font-size:13px;font-weight:700;color:#0E7490;white-space:nowrap;margin-right:2px;">←&nbsp;Excel</a>
       <a href="../tableau/" title="Switch to the Tableau track" style="display:inline-flex;align-items:center;text-decoration:none;font-size:13px;font-weight:700;color:#0E7490;white-space:nowrap;margin-right:2px;">Tableau&nbsp;→</a>
       <span class="logo">▦</span>
@@ -56,6 +95,7 @@
   </header>
 
   <!-- SCREEN 0: WELCOME / LANDING (filled by welcome.js) -->
+  <main id="main" tabindex="-1">
   <div id="welcome-screen"></div>
 
   <!-- SCREEN 1: THE ACADEMY (filled by academy.js) -->
@@ -63,7 +103,7 @@
 
   <!-- SCREEN 2: THE JOB (the Predecessor's cursed drive) -->
   <div id="job-screen" hidden>
-    <main class="stage">
+    <div class="stage">
       <aside class="rail">
         <!-- BRIEF first: stakeholder-style task brief, reads as the directive. -->
         <section class="brief-card brief-job">
@@ -134,13 +174,15 @@
           <a href="https://michaelnocito.gumroad.com/l/sql-for-analysts" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','book_click',{from:'spreadsheet-archaeology-sql'})">Download the free guide here &rarr;</a></p>
         </div>
       </section>
-    </main>
+    </div>
   </div>
+  </main>
 
   <footer class="foot">
     <span>Getting it wrong gets you there faster.</span>
     <span class="build">Build: <span id="build-ts">—</span></span>
-  </footer>
+  <div data-site-nav></div>
+</footer>
 
   <script>window.BUILD_TS = "Jun 16, 2026 · SQL — full M1–M10 + W1–W5 · progress tracking";
     window.addEventListener("DOMContentLoaded", () => {
@@ -157,5 +199,60 @@
   <script src="engine.js"></script>
   <script src="curriculum.js"></script>
   <script src="app.js"></script>
+<script>window.SITE_NAV = {crumb:['Michael Nocito','https://michaelnocito.github.io/','Spreadsheet Archaeology · SQL'],legal:'Free to use. Names and data are fictional. © 2026 Michael Nocito'};</script>
+<script>
+/* site-standards plain v01 (2026-12-01): breadcrumb + site nav with Privacy choices for non-Candy pages.
+   Page sets window.SITE_NAV = {crumb:[label, href, current], links:[[label, href], ...], privacy:url, legal:'line'} first.
+   Placeholders: <div data-site-crumb></div> and <div data-site-nav></div> (inside the page's <footer>). */
+(function () {
+  var HOME = 'https://michaelnocito.github.io/';
+  var cfg = window.SITE_NAV || {};
+  var open = false;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function gaOff() { try { return localStorage.getItem('gaOptOut') === '1'; } catch (e) { return false; } }
+  var PRIV = cfg.privacy || HOME + 'privacy.html';
+  function crumb() {
+    var c = cfg.crumb || ['Michael Nocito', HOME, document.title];
+    return '<nav class="sn-crumb" aria-label="Breadcrumb"><ol><li><a href="' + esc(c[1]) + '"><span aria-hidden="true">‹</span> ' + esc(c[0]) + '</a></li><li aria-hidden="true">/</li><li aria-current="page">' + esc(c[2]) + '</li></ol></nav>';
+  }
+  function nav() {
+    var links = cfg.links || [['Home', HOME], ['Privacy', PRIV], ['Contact', 'https://michaelnocito.github.io/analyst-prep-kit/contact.html']];
+    return '<div class="sn-foot"><nav aria-label="Site"><ul>' +
+      links.map(function (l) { return '<li><a href="' + esc(l[1]) + '">' + esc(l[0]) + '</a></li>'; }).join('') +
+      '<li class="sn-wide"><button type="button" data-sn="choices" aria-expanded="false" aria-controls="sn-choices">Privacy choices</button></li></ul></nav>' +
+      '<div class="sn-choices" id="sn-choices" hidden><h3>Privacy choices</h3>' +
+      '<p>This site counts visits with Google Analytics so I can see which pages help. It never sees what you type, and anything you save stays on this device.</p>' +
+      '<button type="button" class="sn-switch" role="switch" data-sn="ga" aria-checked="' + !gaOff() + '"><span>Count my visits</span><span class="sn-knob" aria-hidden="true"></span></button>' +
+      '<p>This choice applies on this device to every page of the site, starting with the next page you open. See the <a href="' + esc(PRIV) + '">privacy policy</a>.</p>' +
+      '<p class="sn-live" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p></div>' +
+      '<p class="sn-legal">' + esc(cfg.legal || 'Free to use. © 2026 Michael Nocito') + '</p></div>';
+  }
+  window.snCrumb = crumb; window.snNav = nav;
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-sn]'); if (!b) return;
+    if (b.dataset.sn === 'choices') {
+      open = !open; var p = document.getElementById('sn-choices'); if (p) p.hidden = !open; b.setAttribute('aria-expanded', String(open));
+    } else if (b.dataset.sn === 'ga') {
+      var on = b.getAttribute('aria-checked') !== 'true';
+      try { if (on) localStorage.removeItem('gaOptOut'); else localStorage.setItem('gaOptOut', '1'); } catch (err) {}
+      b.setAttribute('aria-checked', String(on));
+      var l = document.querySelector('.sn-live'); if (l) l.textContent = on ? 'Visits will be counted' : 'Visits will not be counted';
+    }
+  });
+  function scrollers() {
+    document.querySelectorAll('pre,table,div,section').forEach(function (el) {
+      if (el.scrollWidth <= el.clientWidth + 1 || el.hasAttribute('tabindex')) return;
+      var o = getComputedStyle(el).overflowX; if (o !== 'auto' && o !== 'scroll') return;
+      el.tabIndex = 0; if (!el.hasAttribute('role') && el.tagName !== 'TABLE' && el.tagName !== 'PRE') { el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Scrollable content'); }
+    });
+  }
+  function fill() {
+    document.querySelectorAll('[data-site-crumb]').forEach(function (el) { el.outerHTML = crumb(); });
+    document.querySelectorAll('[data-site-nav]').forEach(function (el) { el.outerHTML = nav(); });
+    scrollers();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fill); else fill();
+})();
+</script>
 </body>
 </html>

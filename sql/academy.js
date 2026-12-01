@@ -53,7 +53,7 @@
               <span class="brief-eyebrow">📋 Task brief</span>
               <button id="a-restart" class="brief-restart" type="button" title="Start this module over from the beginning">↺ Restart module</button>
             </div>
-            <h2 id="a-brief-title" class="brief-title">Module</h2>
+            <h1 id="a-brief-title" class="brief-title">Module</h1>
             <div id="a-brief-stage" class="brief-stage"></div>
             <!-- ALWAYS VISIBLE: the directive (what now). The ask now leads the
                  work area, directly under the workbook tab. -->
