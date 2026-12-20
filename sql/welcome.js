@@ -50,13 +50,13 @@
               <span class="logo welcome-logo">▦</span>
               <div>
                 <h1>You just got hired.</h1>
-                <p class="welcome-sub">Junior data analyst, day one — the <b>SQL</b> desk. <i>Getting It Wrong Gets You There Faster</i> — a job sim.</p>
+                <p class="welcome-sub">New on the data desk, day one — the <b>SQL</b> desk. <i>Getting It Wrong Gets You There Faster</i> — a job sim.</p>
               </div>
             </div>
           </div>
 
           <div class="welcome-premise">
-            <p><b>Here's the deal.</b> The analyst who had this desk before you — the Predecessor — left in a hurry, and the queries they left behind are a mess. Numbers that don't reconcile, filters that quietly drop rows, joins that double-count revenue, zero comments. You're going to inherit all of it.</p>
+            <p><b>Here's the deal.</b> The person who had this desk before you — the Predecessor — left in a hurry, and the queries they left behind are a mess. Numbers that don't reconcile, filters that quietly drop rows, joins that double-count revenue, zero comments. You're going to inherit all of it.</p>
             <p><b>First, you train.</b> Two weeks with <b>${MENTOR.name}</b>, your mentor ${MENTOR.avatar} — clean little tables, one clause at a time. <b>Then you're on the job</b> — same skills, but reading the Predecessor's cursed queries and figuring out where each one lies. Help is right there when you want it.</p>
             <p class="welcome-taglineline">Failing is the curriculum. <b>Getting it wrong gets you there faster.</b></p>
           </div>

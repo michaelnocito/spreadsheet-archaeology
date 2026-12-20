@@ -350,7 +350,7 @@ const WAVES = [
 
     feedback: {
       win:
-        "You asked the question first. Clarified it, said you'd verify the source and check the chart before it went out. Calm. …I keep watching you do every single thing I didn't, and it's like watching a tape of myself with all the mistakes edited out. <br><br>Open the drawer. Read the name on the offer letter. …Yeah. The analyst before you was <b>me</b> — and I was <b>you</b>, on day one, before any of this stuck. This was always day one. Go be the one who gets it right. You already are.",
+        "You asked the question first. Clarified it, said you'd verify the source and check the chart before it went out. Calm. …I keep watching you do every single thing I didn't, and it's like watching a tape of myself with all the mistakes edited out. <br><br>Open the drawer. Read the name on the offer letter. …Yeah. The person before you was <b>me</b> — and I was <b>you</b>, on day one, before any of this stuck. This was always day one. Go be the one who gets it right. You already are.",
       fail:
         "The 40-tab dump. I know it feels like progress — look how much I published! It isn't. It's noise with a deadline, built on the wrong quarter. Ask what they actually need first.",
       miss:

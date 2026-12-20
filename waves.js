@@ -244,7 +244,7 @@ const WAVES = [
       fail_check: "selected_option == 'a'",
       status: {
         win: "✅ Copy first. The master never took the risk.",
-        fail: "That's editing the only original — exactly the move that cost the last analyst. Try again.",
+        fail: "That's editing the only original — exactly the move that cost the last person here. Try again.",
         miss: "Not the safest move on a source-of-truth file. Look again, or ask for backup."
       }
     },
@@ -303,7 +303,7 @@ const WAVES = [
       kind: "select_option",
       directive: "Pick the most useful thing to do <b>before handing it off</b>.",
       prompt:
-        "The file is named <code>newnew_USE THIS.xlsx</code> with columns <code>q</code>, <code>p</code>, <code>tot</code>, <code>flag2</code>. The next analyst has never seen it.",
+        "The file is named <code>newnew_USE THIS.xlsx</code> with columns <code>q</code>, <code>p</code>, <code>tot</code>, <code>flag2</code>. The next person has never seen it.",
       options: [
         { id: "a", label: "Rename it sanely and add a small data-dictionary tab", note: "Both documentation moves — name + meanings." },
         { id: "b", label: "Add a sticky note that says \"ask me if confused\"", note: "You won't be here. That's the whole point." },
@@ -319,7 +319,7 @@ const WAVES = [
     },
 
     help: {
-      tier1: "The next analyst can't read your mind. What makes the file explain <i>itself</i>?",
+      tier1: "The next person can't read your mind. What makes the file explain <i>itself</i>?",
       tier2: "Two moves leave a file better than you found it: a name that says what/when/version, and a note defining every column.",
       tier3: "Rename it (e.g. <code>orders_2024-Q3_v1.xlsx</code>) and add a tab: <code>q</code> = quantity, <code>p</code> = unit price USD, <code>tot</code> = line total, <code>flag2</code> = whatever it actually means. Option a."
     },
@@ -386,7 +386,7 @@ const WAVES = [
 
     feedback: {
       win:
-        "You asked the question first. Clarified it, said you'd check the numbers before they went out. Calm. …I keep watching you do every single thing I didn't, and it's like watching a tape of myself with all the mistakes edited out. <br><br>Open the drawer. Read the name on the offer letter. …Yeah. The analyst before you was <b>me</b> — and I was <b>you</b>, on day one, before any of this stuck. This was always day one. Go be the one who gets it right. You already are.",
+        "You asked the question first. Clarified it, said you'd check the numbers before they went out. Calm. …I keep watching you do every single thing I didn't, and it's like watching a tape of myself with all the mistakes edited out. <br><br>Open the drawer. Read the name on the offer letter. …Yeah. The person before you was <b>me</b> — and I was <b>you</b>, on day one, before any of this stuck. This was always day one. Go be the one who gets it right. You already are.",
       fail:
         "The 40-tab dump. I know it feels like progress — look how much I sent! It isn't. It's noise with a deadline, and mine was the wrong quarter. Ask what they actually need first.",
       miss:

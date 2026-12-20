@@ -45,7 +45,7 @@
 
 const MENTOR = {
   name: "Sam",
-  role: "your onboarding mentor · senior analyst",
+  role: "your onboarding mentor · senior data lead",
   avatar: "☕"
 };
 
@@ -669,7 +669,7 @@ const LESSONS = [
       "A good viz explains itself: a <b>plain-language title</b> that states the takeaway, labeled axes, and <b>nothing decorative</b> fighting the data. If an element doesn't help someone read it, remove it.",
 
     mentor_intro:
-      "A chart that's correct but confusing still fails. The last 10% — a real title, sensible labels, no clutter — is what separates a working analyst from someone who just makes charts. Tableau's defaults are okay, not great. Let's tidy.",
+      "A chart that's correct but confusing still fails. The last 10% — a real title, sensible labels, no clutter — is what separates someone people trust from someone who just makes charts. Tableau's defaults are okay, not great. Let's tidy.",
 
     teach: {
       explain:
@@ -759,7 +759,7 @@ const LESSONS = [
         mode: "guided",
         kind: "select_option",
         task: "Your boss says \"<b>show me how sales are doing.</b>\" What's the best first move?",
-        prompt: "There's no chart to build yet. Pick the move a careful analyst makes first.",
+        prompt: "There's no chart to build yet. Pick the move a careful pro makes first.",
         hint: "\"Doing\" is undefined. Before building anything, what should you pin down?",
         options: [
           { id: "a", label: "Ask a clarifying question — which measure, time frame, and comparison?", note: "Pin the ask down before building. Exactly right." },
@@ -811,7 +811,7 @@ const LESSONS = [
 
     teach: {
       explain:
-        "A good dashboard leads with a <b>headline takeaway</b> — \"Sales up 18% YoY, driven by Technology\" — then a couple of supporting views (the trend line, the regional breakdown), all answering one question. And when you present it, you flag the catch: if this month's data is partial, you <i>say so</i>. \"Sales look up 20%, but note March is only half-reported.\" That sentence is the difference between a trusted analyst and a burned one.",
+        "A good dashboard leads with a <b>headline takeaway</b> — \"Sales up 18% YoY, driven by Technology\" — then a couple of supporting views (the trend line, the regional breakdown), all answering one question. And when you present it, you flag the catch: if this month's data is partial, you <i>say so</i>. \"Sales look up 20%, but note March is only half-reported.\" That sentence is the difference between a trusted teammate and a burned one.",
       callout: "Dashboard = a few views, one question, a headline takeaway. Saying it = the finding PLUS the caveat."
     },
 
@@ -838,13 +838,13 @@ const LESSONS = [
         prompt: "No hint. This is the moment that defines whether they trust you.",
         hint: "The honest move names the catch up front, even though it makes the number look less shiny.",
         options: [
-          { id: "a", label: "\"Sales are up 20%, but note the latest month is only half-reported, so the real figure will be lower.\"", note: "Finding plus caveat. This is exactly the trusted-analyst move." },
+          { id: "a", label: "\"Sales are up 20%, but note the latest month is only half-reported, so the real figure will be lower.\"", note: "Finding plus caveat. This is exactly the move that earns trust." },
           { id: "b", label: "\"Sales are up 20%!\" — and leave it there", note: "Technically from the chart, but it misleads. You'll get burned." },
           { id: "c", label: "Quietly drop the partial month so the trend looks clean", note: "Hiding the caveat is how the Predecessor's reports went wrong." },
           { id: "d", label: "Wait until the month is complete and say nothing now", note: "Stalling isn't communicating; flag the caveat and report." }
         ],
         success_check: "selected_option == 'a'",
-        praise: "The finding AND the caveat. That honesty is the whole job — and it's exactly what the analyst before you never learned."
+        praise: "The finding AND the caveat. That honesty is the whole job — and it's exactly what the person before you never learned."
       }
     ],
 
