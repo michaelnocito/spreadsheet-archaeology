@@ -31,7 +31,7 @@
 
 const MENTOR = {
   name: "Sam",
-  role: "your onboarding mentor · senior analyst",
+  role: "your onboarding mentor · senior data lead",
   avatar: "☕"
 };
 
@@ -61,7 +61,7 @@ const LESSONS = [
     ask: "Pinpoint a specific cell using its address — column letter, then row number.",
 
     best_practice:
-      "Before you touch a single cell, learn how to <i>read</i> what's in front of you. Every analyst habit downstream depends on this one.",
+      "Before you touch a single cell, learn how to <i>read</i> what's in front of you. Every data habit downstream depends on this one.",
 
     mentor_intro:
       "Hey — Sam. Welcome to the team. We start with the foundation: <b>how to read a spreadsheet</b>. Sounds like nothing. It's the thing every other module stands on. Five minutes. Let's go.",
@@ -146,7 +146,7 @@ const LESSONS = [
     ask: "Find the real header row — the one row where every cell is a column's name.",
 
     best_practice:
-      "Never assume row 1 is the header. <b>Verify before you edit</b> — every analyst gets burned by this once. Once is enough.",
+      "Never assume row 1 is the header. <b>Verify before you edit</b> — everyone who works with data gets burned by this once. Once is enough.",
 
     mentor_intro:
       "Morning. Before you ever <i>clean</i> a file, you have to <i>read</i> it — and step one is finding the <b>header row</b>: the single row where every cell is a column's name. Sounds obvious. It's the #1 thing people get wrong, because row 1 is usually a title, a logo, or just… nothing.",
@@ -561,7 +561,7 @@ const LESSONS = [
 
     teach: {
       explain:
-        "You're handed <code>customers_master.xlsx</code> — the company's one true customer list. Marketing wants cleanup. Here's the move a careful analyst makes versus the one that ends careers. I've marked the right call — notice <i>why</i> it's safe.",
+        "You're handed <code>customers_master.xlsx</code> — the company's one true customer list. Marketing wants cleanup. Here's the move a careful pro makes versus the one that ends careers. I've marked the right call — notice <i>why</i> it's safe.",
       example: {
         answer: "b",
         options: [
@@ -605,7 +605,7 @@ const LESSONS = [
     ],
 
     mentor_outro:
-      "Good. \"Work on a copy\" is muscle memory for every analyst worth trusting. Naming that copy is the next thing — because a safety net called <code>FINAL_final_v2</code> isn't much of a safety net."
+      "Good. \"Work on a copy\" is muscle memory for anyone worth trusting with data. Naming that copy is the next thing — because a safety net called <code>FINAL_final_v2</code> isn't much of a safety net."
   },
 
   /* ---- MODULE 7 — Sane file names (→ Job Wave 4) ---------------------- */
@@ -686,7 +686,7 @@ const LESSONS = [
       "A <b>data dictionary</b> is a short note saying what each column means, its units, and its valid values. <code>amt</code> = ? Dollars or units? Net or gross? Write it once and save everyone — including future-you — the guessing.",
 
     mentor_intro:
-      "Ever opened a file with a column called <code>val</code> or <code>flag2</code> and had no clue what it meant? That's a missing <b>data dictionary</b>. It's just a short note: column name, what it means, units, valid values. Boring — and the single kindest thing you can leave the next analyst. Who, plot twist, is sometimes you.",
+      "Ever opened a file with a column called <code>val</code> or <code>flag2</code> and had no clue what it meant? That's a missing <b>data dictionary</b>. It's just a short note: column name, what it means, units, valid values. Boring — and the single kindest thing you can leave the next person. Who, plot twist, is sometimes you.",
 
     teach: {
       explain:
@@ -721,7 +721,7 @@ const LESSONS = [
         mode: "solo",
         kind: "select_option",
         task: "Choose the best documentation move.",
-        prompt: "You're handing off a file with columns <code>q</code>, <code>p</code>, and <code>tot</code>. The next analyst has never seen it.",
+        prompt: "You're handing off a file with columns <code>q</code>, <code>p</code>, and <code>tot</code>. The next person has never seen it.",
         hint: "What single thing saves them the most guessing across the whole file?",
         options: [
           { id: "a", label: "Add a small tab defining each column, its units, and valid values", note: "One note, every column explained." },
@@ -750,7 +750,7 @@ const LESSONS = [
       "Before you build anything, <b>clarify the ask</b>. \"Send me the sales numbers\" — which sales? which period? total or by region? Five minutes of questions up front beats a day rebuilding the wrong thing. Restating the ask back is how pros avoid rework.",
 
     mentor_intro:
-      "Here's where analysts waste the most time: answering the wrong question, <i>beautifully</i>. Someone says \"just send me the numbers.\" Which numbers? What period? For what decision? The skill isn't the spreadsheet — it's <b>clarifying the ask</b> before you open one. Let's practice.",
+      "Here's where data work wastes the most time: answering the wrong question, <i>beautifully</i>. Someone says \"just send me the numbers.\" Which numbers? What period? For what decision? The skill isn't the spreadsheet — it's <b>clarifying the ask</b> before you open one. Let's practice.",
 
     teach: {
       explain:
@@ -798,7 +798,7 @@ const LESSONS = [
     ],
 
     mentor_outro:
-      "That's the one that separates the trusted analysts from the busy ones. Last lesson: you've got an answer — now don't blow it at the finish line. Sanity-check it, then say it like a human."
+      "That's the one that separates the trusted people from the busy ones. Last lesson: you've got an answer — now don't blow it at the finish line. Sanity-check it, then say it like a human."
   },
 
   /* ---- MODULE 10 — Sanity-check & say it (LAST → hands off to the Job) - */
@@ -815,11 +815,11 @@ const LESSONS = [
       "A number with no gut-check is a liability. Before you report it: does the total look <i>roughly right</i>? Any blanks, dupes, or text-numbers skewing it? Then <b>say it plainly</b> — the figure, the caveat, the next step.",
 
     mentor_intro:
-      "Last one. You've cleaned the file, you've got a number. <b>Don't just send it.</b> Sanity-check: is it in the right ballpark? Did a text-number or a blank throw it off? Then communicate like a person — the number, the caveat, the recommendation. That's the gap between \"someone who makes spreadsheets\" and \"an analyst people trust.\"",
+      "Last one. You've cleaned the file, you've got a number. <b>Don't just send it.</b> Sanity-check: is it in the right ballpark? Did a text-number or a blank throw it off? Then communicate like a person — the number, the caveat, the recommendation. That's the gap between \"someone who makes spreadsheets\" and \"someone people trust with the numbers.\"",
 
     teach: {
       explain:
-        "You were asked for Q3 revenue. Your formula returns <b>$40</b>. Forty dollars, for a quarter. Three reactions. Two of them put a wrong number in front of the board. One of them is what a careful analyst does on reflex. Marked it.",
+        "You were asked for Q3 revenue. Your formula returns <b>$40</b>. Forty dollars, for a quarter. Three reactions. Two of them put a wrong number in front of the board. One of them is what a careful pro does on reflex. Marked it.",
       example: {
         answer: "b",
         options: [
@@ -858,12 +858,12 @@ const LESSONS = [
           { id: "c", label: "Send the raw file and let them add it up", note: "That's not an answer, that's homework." }
         ],
         success_check: "selected_option == 'b'",
-        praise: "That's the whole craft in one sentence: the figure, the caveat, and the next step. People trust an analyst who talks like that."
+        praise: "That's the whole craft in one sentence: the figure, the caveat, and the next step. People trust someone who talks like that."
       }
     ],
 
     mentor_outro:
-      "That's it — the whole craft. Read it, trust it, work on a copy, document it, clarify the ask, sanity-check, then say it. …Okay. You're ready. The analyst who had this desk before you left a drive full of exactly these mistakes. Time to clean it up — for real."
+      "That's it — the whole craft. Read it, trust it, work on a copy, document it, clarify the ask, sanity-check, then say it. …Okay. You're ready. The person who had this desk before you left a drive full of exactly these mistakes. Time to clean it up — for real."
   }
 ];
 

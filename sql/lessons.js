@@ -46,7 +46,7 @@
 
 const MENTOR = {
   name: "Sam",
-  role: "your onboarding mentor · senior analyst",
+  role: "your onboarding mentor · senior data lead",
   avatar: "☕"
 };
 
@@ -547,7 +547,7 @@ const LESSONS = [
       "<b>NULL is \"unknown,\" not zero or blank.</b> Nothing equals NULL — not even NULL — so <code>= NULL</code> returns no rows. Use <code>IS NULL</code> / <code>IS NOT NULL</code>. And remember: <code>!=</code> filters silently drop NULL rows too.",
 
     mentor_intro:
-      "Here's the bug that's burned every analyst alive: <b>NULL</b>. It means \"we don't know\" — missing, not zero, not empty text. The kicker: <code>region = NULL</code> never matches <i>anything</i>, because nothing equals an unknown. You have to ask <code>IS NULL</code>. Let me show you the trap.",
+      "Here's the bug that's burned everyone who has ever queried data: <b>NULL</b>. It means \"we don't know\" — missing, not zero, not empty text. The kicker: <code>region = NULL</code> never matches <i>anything</i>, because nothing equals an unknown. You have to ask <code>IS NULL</code>. Let me show you the trap.",
 
     teach: {
       explain:
@@ -704,7 +704,7 @@ const LESSONS = [
 
     teach: {
       explain:
-        "\"Give me our active customers in the West.\" Unpack it like an analyst: the <i>metric</i> is a list of customers; the <i>table</i> is customers; the <i>filters</i> are status = 'Active' AND region = 'West'. Each English phrase becomes a clause. The skill is hearing \"active customers in the West\" and seeing the WHERE before you type it.",
+        "\"Give me our active customers in the West.\" Unpack it like a pro: the <i>metric</i> is a list of customers; the <i>table</i> is customers; the <i>filters</i> are status = 'Active' AND region = 'West'. Each English phrase becomes a clause. The skill is hearing \"active customers in the West\" and seeing the WHERE before you type it.",
       example: {
         kind: "query",
         title: "the_ask.sql",
@@ -770,11 +770,11 @@ const LESSONS = [
       "<b>A query that runs is not a query that's right.</b> Before you send a number, gut-check it: does the row count make sense? Did a join inflate the total? Could a NULL or a casing bug have dropped rows? Then say the answer in one sentence a human can repeat.",
 
     mentor_intro:
-      "Last one, and it's the habit that separates analysts from query-typers: <b>distrust your own output</b>. SQL will happily hand you a confident, wrong number. Your job is to catch it before your stakeholder does — and then say what's true in plain English. Let me show you a result that looks fine and isn't.",
+      "Last one, and it's the habit that separates trusted people from query-typers: <b>distrust your own output</b>. SQL will happily hand you a confident, wrong number. Your job is to catch it before your stakeholder does — and then say what's true in plain English. Let me show you a result that looks fine and isn't.",
 
     teach: {
       explain:
-        "Yesterday total revenue was about $665. Today you added a JOIN to bring in customer names, and suddenly it's <b>$1,180</b> — nearly double, with no new orders. That's not growth; that's a <b>fan-out</b>: the join matched some orders to multiple rows and counted their amounts twice. The number <i>ran</i>. It's still wrong. Sanity-check caught it; a careful analyst always asks \"does this size make sense?\"",
+        "Yesterday total revenue was about $665. Today you added a JOIN to bring in customer names, and suddenly it's <b>$1,180</b> — nearly double, with no new orders. That's not growth; that's a <b>fan-out</b>: the join matched some orders to multiple rows and counted their amounts twice. The number <i>ran</i>. It's still wrong. Sanity-check caught it; a careful pro always asks \"does this size make sense?\"",
       example: {
         kind: "query",
         title: "revenue_after_join.sql",

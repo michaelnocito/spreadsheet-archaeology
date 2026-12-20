@@ -436,7 +436,7 @@
         const wrongMsg =
           kind === "select_cell"   ? "Not that cell. Remember — column letter first, then row number. Try again." :
           kind === "select_column" ? "Not that column. Read down each column's values — which one fits what the task is asking for? Try again." :
-          kind === "select_option" ? "Not the best call here. Re-read the choices against the ask — which one would a careful analyst pick? Try again." :
+          kind === "select_option" ? "Not the best call here. Re-read the choices against the ask — which one would a careful pro pick? Try again." :
                                      "Not that one — that's data, or a blank, or the title. Look for the row where <i>every</i> cell is a column name. Try again.";
         voice(wrongMsg);
         const fb =
