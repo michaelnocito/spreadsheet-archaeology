@@ -70,6 +70,7 @@
     .foot .sn-foot{flex-basis:100%;width:100%;text-align:left}
 </style>
 
+
 <!-- soft-modern:start --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
 /* soft modern common v01 (2026-12-21): sparkle, 3D art and motion shared by the public app sites. Fluent Emoji 3D art (Microsoft, MIT). */
 .burst{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:9999}
@@ -103,9 +104,12 @@ html h3,html h4{letter-spacing:-.01em}
 .welcome-card li,.kf-pickbtn,.kf-fieldbtn{transition:transform .2s ease,border-color .2s ease}
 /* Spreadsheet Archaeology art (v01): 3D track mark in place of the grid glyph */
 .logo{font-size:0!important;color:transparent!important}
-.logo::before{content:"";width:72%;height:72%;background:url(../assets/art/card_file_box_3d_v01.webp) center/contain no-repeat;filter:drop-shadow(0 3px 4px rgba(20,40,70,.18))}
+.logo::before{content:"";width:28px;height:28px;background:url(../assets/art/card_file_box_3d_v01.webp) center/contain no-repeat;filter:drop-shadow(0 3px 4px rgba(20,40,70,.18))}
 .welcome-logo::before{animation:smbob 5s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.welcome-logo::before{animation:none}}
+.welcome-logo::before{width:36px;height:36px}
+.syl-section h4{justify-content:flex-start!important;gap:6px}
+.syl-section h4>:last-child{margin-left:auto}
 </style><!-- soft-modern:end -->
 </head>
 <body>
@@ -292,6 +296,7 @@ html h3,html h4{letter-spacing:-.01em}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fill); else fill();
 })();
 </script>
+
 
 <!-- soft-modern-js:start --><script>window.SM_CFG={"art": {"🎉": "party_popper", "🛠": "hammer_and_wrench", "📋": "clipboard", "🎓": "graduation_cap", "🔒": "locked", "🔓": "unlocked", "🎯": "bullseye", "💼": "briefcase", "💡": "light_bulb", "🧭": "compass", "🔁": "repeat_button", "📖": "open_book", "🔔": "bell", "📄": "page_facing_up", "📊": "bar_chart", "📈": "chart_increasing", "🗄": "file_cabinet", "☕": "hot_beverage", "👀": "eyes", "🙋": "person_raising_hand"}, "scope": "body", "base": "../assets/art/"};</script><script>
 /* soft modern apps v01 (2026-12-21): the homepage motion for the public app sites. Press sparkle, 3D art in place of chosen emoji, scroll reveal and desktop card tilt. Settings come from window.SM_CFG. All motion is off with reduced motion. */
