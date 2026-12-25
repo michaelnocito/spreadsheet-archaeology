@@ -1,5 +1,11 @@
 # Nocito Web Design System
 
+> **History, not the current look (2026-12-25).** This file describes the 2026-07
+> Zinc & Sky design. The app now uses the soft modern look: Figtree, white rounded
+> cards, one Aqua color for training and one Grape color for the job, and 3D object
+> pictures (Fluent Emoji 3D, MIT). No drawn people and no emoji as pictures. The live
+> rules are in `assets/look.css`, which loads last on all three tracks.
+
 A reusable design system extracted from **Getting It Wrong Gets You There Faster**
 (github.com/michaelnocito/spreadsheet-archaeology). Use this to give Michael
 Nocito's portfolio web projects (landing page, prep kits, browser games,

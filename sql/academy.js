@@ -44,14 +44,14 @@
   // ----- One-time shell -------------------------------------------------------
   function buildShell() {
     $(SCREEN).innerHTML = `
-      <main class="stage">
+      <div class="stage">
         <aside class="rail">
           <!-- BRIEF first. Orientation backbone (the ask + the directive) stays
                always visible; everything else collapses behind a disclosure. -->
           <section class="brief-card">
             <div class="brief-eyebrow-row">
-              <span class="brief-eyebrow">📋 Task brief</span>
-              <button id="a-restart" class="brief-restart" type="button" title="Start this module over from the beginning">↺ Restart module</button>
+              <span class="brief-eyebrow">${SACore.art("clipboard")} Task brief</span>
+              <button id="a-restart" class="brief-restart" type="button" title="Start this module over from the beginning">Restart module</button>
             </div>
             <h1 id="a-brief-title" class="brief-title">Module</h1>
             <div id="a-brief-stage" class="brief-stage"></div>
@@ -78,14 +78,14 @@
                easy to reference while working (was cramped in the left rail). -->
           <section class="voice voice-lead">
             <div class="voice-head">
-              <span class="avatar">${MENTOR.avatar}</span>
+              <span class="avatar">${SACore.art(MENTOR.avatar)}</span>
               <div><strong>${MENTOR.name}</strong><span class="role">${MENTOR.role}</span></div>
             </div>
             <div id="a-voice" class="voice-body mood-mentor is-clamped"></div>
-            <button id="a-voice-toggle" class="voice-toggle" type="button" hidden>Show more ▾</button>
+            <button id="a-voice-toggle" class="voice-toggle" type="button" hidden>Show more</button>
           </section>
           <div class="work-head">
-            <span class="tab">🎓 <span class="tab-name">Training query</span></span>
+            <span class="tab">${SACore.art("graduation_cap")} <span class="tab-name">Training query</span></span>
             <span id="a-work-hint" class="hint-muted"></span>
           </div>
           <!-- THE ASK — the standing goal, first line under the workbook tab so
@@ -93,26 +93,26 @@
           <div id="a-brief-ask" class="brief-ask brief-ask-lead" hidden></div>
           <ol id="a-stepper" class="stepper" aria-label="Module progress"></ol>
           <div id="a-sheet" class="sheet"></div>
-          <div id="a-feedback" class="feedback" hidden></div>
+          <div id="a-feedback" class="feedback" role="status" hidden></div>
           <!-- Help (button + hint) sits below the table where there's natural
                space, contextual to where the player is actually working. -->
           <section class="help help-inline" id="a-help" hidden>
-            <button id="a-help-btn" class="help-btn">🙋 Need a hand?</button>
+            <button id="a-help-btn" class="help-btn">${SACore.art("light_bulb")} Need a hint?</button>
             <ul id="a-help-list" class="help-list"></ul>
           </section>
           <div class="action-row"><button id="a-primary" class="primary"></button></div>
         </section>
-      </main>`;
+      </div>`;
 
     $("#a-primary").addEventListener("click", onPrimary);
-    // ↺ Restart module — replay the current module from its intro.
+    // Restart module — replay the current module from its intro.
     $("#a-restart").addEventListener("click", () => jumpToLesson(lessonIdx));
     $("#a-help-btn").addEventListener("click", () => {
       const list = $("#a-help-list");
       list.innerHTML = `<li><span class="tier-tag">Hint</span> ${currentRep().hint || lesson.teach.callout}</li>`;
       helpShown = true;
       $("#a-help-btn").disabled = true;
-      $("#a-help-btn").textContent = "There you go 👍";
+      $("#a-help-btn").textContent = "Hint shown";
     });
     // Steps & context disclosure: open on desktop, collapsed on narrow screens
     // so the rail isn't a wall of text on mobile. The ask + directive stay out.
@@ -122,7 +122,7 @@
     $("#a-voice-toggle").addEventListener("click", () => {
       const v = $("#a-voice");
       const clamped = v.classList.toggle("is-clamped");
-      $("#a-voice-toggle").textContent = clamped ? "Show more ▾" : "Show less ▴";
+      $("#a-voice-toggle").textContent = clamped ? "Show more" : "Show less";
     });
   }
 
@@ -130,7 +130,7 @@
     typeof window.matchMedia === "function" && window.matchMedia("(max-width: 720px)").matches;
 
   function setOrientation() {
-    $("#phase-chip").textContent = "ONBOARDING";
+    $("#phase-chip").textContent = "Onboarding";
     $("#phase-chip").className = "phase-chip phase-academy";
     $("#habit").textContent = lesson.concept.name;
     $("#wave-count").textContent = `Module ${lesson.day} of ${ACADEMY_PLAN.length}`;
@@ -147,7 +147,7 @@
     const ask = $("#a-brief-ask");
     if (lesson.ask) {
       ask.innerHTML =
-        `<span class="ask-eyebrow">🧭 The ask</span>` +
+        `<span class="ask-eyebrow">${SACore.art("compass")} The ask</span>` +
         `<span class="ask-body">${lesson.ask}</span>`;
       ask.hidden = false;
     } else {
@@ -159,7 +159,7 @@
     const names = (lesson.reinforces || []).filter(Boolean);
     if (names.length) {
       recall.innerHTML =
-        `<span class="recall-icon">🔁</span>` +
+        `<span class="recall-icon">${SACore.art("repeat_button")}</span>` +
         `<span class="recall-body"><b>Builds on:</b> ${names.join(", ")}</span>`;
       recall.hidden = false;
     } else {
@@ -167,7 +167,7 @@
     }
     // Best-practice tip is a per-lesson constant — render once when the lesson loads.
     if (lesson.best_practice) {
-      $("#a-brief-tip").innerHTML = `<span class="tip-icon">💡</span><span class="tip-body"><span class="tip-label">Pro tip:</span> ${lesson.best_practice}</span>`;
+      $("#a-brief-tip").innerHTML = `<span class="tip-icon">${SACore.art("light_bulb")}</span><span class="tip-body"><span class="tip-label">Pro tip:</span> ${lesson.best_practice}</span>`;
       $("#a-brief-tip").hidden = false;
     } else {
       $("#a-brief-tip").hidden = true;
@@ -182,7 +182,7 @@
     const taskEl = $("#a-brief-task");
     if (opts.task) {
       taskEl.innerHTML =
-        `<span class="task-icon">${opts.taskIcon || "🎯"}</span>` +
+        `<span class="task-icon">${SACore.art(opts.taskIcon || "bullseye")}</span>` +
         `<span class="task-do">${opts.task}</span>`;
       taskEl.hidden = false;
     } else {
@@ -228,7 +228,7 @@
     const cur = currentStepIndex();
     $("#a-stepper").innerHTML = list.map((s, i) => {
       const cls = i < cur ? "step is-done" : i === cur ? "step is-active" : "step";
-      const icon = i < cur ? "✓" : String(i + 1);
+      const icon = i < cur ? "" : String(i + 1);
       return `<li class="${cls}" aria-current="${i === cur ? "step" : "false"}">
         <span class="step-num">${icon}</span>
         <span class="step-label">${s.label}</span>
@@ -252,30 +252,35 @@
 
     if (stage === "intro") {
       voice(lesson.mentor_intro);
-      setBrief("Intro — listen to Sam", {
-        taskIcon: "▶️",
+      setBrief("Intro", {
+        taskIcon: "light_bulb",
         task: "Press <b>Show me</b> to watch Sam's worked example.",
-        prompt: "Sam will introduce this module first — read it on the left, then start when you're ready."
+        prompt: "Sam introduces the module in the note next to this brief. Start when you're ready."
       });
       $("#a-sheet").innerHTML = "";
       workHint("");
-      primary("Show me →");
+      primary("Show me");
       return;
     }
 
     if (stage === "teach") {
       voice(lesson.teach.explain);
-      setBrief("Study — worked example", {
-        taskIcon: "📖",
-        task: "Read Sam's example below, then press <b>Got it</b>.",
-        prompt: "Sam's walking through a clean example. Nothing to click yet — follow what they point at.",
+      const ex = lesson.teach.example || {};
+      const hasExample = !!(ex.kind || ex.options);
+      setBrief("Study: worked example", {
+        taskIcon: "open_book",
+        task: hasExample
+          ? "Read Sam's example, then press <b>Got it</b>."
+          : "Read Sam's note, then press <b>Got it</b>.",
+        prompt: hasExample
+          ? "Sam walks through a clean example. Nothing to click yet: follow what Sam points at."
+          : "This one is about words, so there is no file to open. Nothing to click yet.",
         checklist: [
           "Read Sam's explanation",
-          "Notice what's highlighted in the file below",
-          "When it makes sense, click <b>Got it</b>"
+          hasExample ? "Notice what's highlighted in the example" : "Read the one-line summary under it",
+          "When it makes sense, press <b>Got it</b>"
         ]
       });
-      const ex = lesson.teach.example || {};
       // renderRef dispatches by kind: a "query" artifact renders as a SQL console,
       // anything else as a sheet. Pass every highlight key — each renderer reads
       // the ones it understands (query/viz use `highlight`; sheet uses the rest).
@@ -291,9 +296,9 @@
       if (ex.options) {
         SACore.renderOptions($("#a-sheet"), ex.options, { locked: true, highlight: ex.answer });
       }
-      workHint("👀 just look — nothing to click yet");
+      workHint("Just look, nothing to click yet");
       feedback(lesson.teach.callout, "neutral");
-      primary("Got it — let me try →");
+      primary("Got it, let me try");
       return;
     }
 
@@ -303,9 +308,9 @@
       const guided = rep.mode === "guided";
       const kind = rep.kind || "select_row";
       voice(guided
-        ? "Go ahead — I'll leave the answer highlighted and a hint up while you get the feel."
-        : "Now without the training wheels. Take your time. Backup's right there if you want it.");
-      setBrief(guided ? "Try it — guided (we do)" : "Try it — solo (you do)", {
+        ? "Go ahead. I'll leave the answer highlighted and a hint up while you get the feel."
+        : "Now on your own. Take your time. The hint button is right there if you want it.");
+      setBrief(guided ? "Try it with a guide" : "Try it on your own", {
         task: rep.task,
         prompt: rep.prompt,
         checklist: rep.checklist
@@ -317,7 +322,7 @@
           highlightCell: guided ? rep.artifact.highlight_cell : null,
           onSelectCell: (addr) => {
             picked = addr;
-            primary("Confirm →", true);
+            primary("Confirm", true);
             feedback(`Cell ${addr} marked. Confirm when you're ready.`, "neutral");
           }
         });
@@ -328,7 +333,7 @@
           highlightCol: guided ? rep.artifact.highlight_col : null,
           onSelectCol: (letter) => {
             picked = letter;
-            primary("Confirm →", true);
+            primary("Confirm", true);
             feedback(`Column ${letter} marked. Confirm when you're ready.`, "neutral");
           }
         });
@@ -341,7 +346,7 @@
           highlight: guided ? SACore.rhsValue(rep.success_check) : null,
           onSelect: (id) => {
             picked = id;
-            primary("Confirm →", true);
+            primary("Confirm", true);
             feedback("Answer marked. Confirm when you're ready.", "neutral");
           }
         });
@@ -352,7 +357,7 @@
           highlightRow: guided ? rep.artifact.highlight_row : null,
           onSelectRow: (r) => {
             picked = r;
-            primary("Confirm →", true);
+            primary("Confirm", true);
             feedback(`Row ${r} marked. Confirm when you're ready.`, "neutral");
           }
         });
@@ -369,9 +374,9 @@
         list.innerHTML = "";
         $("#a-help-btn").hidden = false;
         $("#a-help-btn").disabled = false;
-        $("#a-help-btn").textContent = "🙋 Need a hand?";
+        $("#a-help-btn").innerHTML = SACore.art("light_bulb") + " Need a hint?";
       }
-      primary("Confirm →", false);
+      primary("Confirm", false);
       if (window.DEV_AUTOREVEAL) devReveal();
       return;
     }
@@ -379,24 +384,24 @@
     if (stage === "outro") {
       const hasNextLesson = lessonIdx + 1 < LESSONS.length;
       // Reaching the outro = the player finished this module's practice. Record it
-      // so the syllabus shows ✅ for what's actually done (not just what's built).
+      // so the syllabus marks what's actually done (not just what's built).
       if (window.Progress) Progress.markLesson(lesson.id);
       voice(lesson.mentor_outro);
-      setBrief("Module complete ✓", {
-        taskIcon: "✅",
+      setBrief("Module complete", {
+        taskIcon: "trophy",
         task: hasNextLesson
           ? "Press <b>Next module</b> to keep going."
           : "Press <b>Head to the job</b> to start for real.",
         prompt: hasNextLesson
-          ? "Skill banked. One more before we open the cursed drive."
+          ? "Skill banked. The next module builds on it."
           : "You've got the skill. Time to use it for real."
       });
       $("#a-sheet").innerHTML = "";
       workHint("");
-      feedback("🎓 Skill learned: " + lesson.concept.name, "good");
-      primary(hasNextLesson ? "Next module →" : "Head to the job →");
-      // 🎉 Tier 3: module-complete chime + toast + soft confetti.
-      Celebrate.moduleDone(`🎓 Module ${lesson.day} cleared — ${lesson.concept.name}`);
+      feedback("Skill learned: " + lesson.concept.name, "good");
+      primary(hasNextLesson ? "Next module" : "Head to the job");
+      // Tier 3: module-complete chime + toast + soft confetti.
+      Celebrate.moduleDone(`${SACore.art("graduation_cap")} Module ${lesson.day} done: ${lesson.concept.name}`);
       return;
     }
   }
@@ -416,7 +421,7 @@
         kind === "select_option" ? { selected_option: picked } :
                                    { selected_header_row: picked };
       if (SACore.evalCheck(rep.success_check, interaction)) {
-        // 🎉 Tier 1: warm chime + pulse on the thing they clicked
+        // Tier 1: warm chime + pulse on the thing they clicked
         const target =
           kind === "select_cell"   ? $("#a-sheet").querySelector("td.cell-selected") :
           kind === "select_column" ? $("#a-sheet").querySelector("th.col-selected")  :
@@ -425,19 +430,19 @@
         Celebrate.tap(target);
         lockSheet();
         voice(rep.praise);
-        feedback("✅ " + rep.praise, "good");
+        feedback(rep.praise, "good");
         if (repIndex + 1 < lesson.practice.length) {
-          primary("Next one →"); stage = "practice-advance";
+          primary("Next one"); stage = "practice-advance";
         } else {
-          primary("Finish lesson →"); stage = "outro-advance";
+          primary("Finish module"); stage = "outro-advance";
         }
       } else {
         Celebrate.wrong();
         const wrongMsg =
-          kind === "select_cell"   ? "Not that cell. Remember — column letter first, then row number. Try again." :
-          kind === "select_column" ? "Not that column. Read down each column's values — which one fits what the task is asking for? Try again." :
-          kind === "select_option" ? "Not the best call here. Re-read the choices against the ask — which one would a careful pro pick? Try again." :
-                                     "Not that one — that's data, or a blank, or the title. Look for the row where <i>every</i> cell is a column name. Try again.";
+          kind === "select_cell"   ? "Not that cell. Remember: column letter first, then row number. Try again." :
+          kind === "select_column" ? "Not that column. Read down each column's values. Which one fits what the task is asking for? Try again." :
+          kind === "select_option" ? "Not the best fit here. Read the choices against the ask once more, then try again." :
+                                     "Not that one. It's data, a blank row or the title. Look for the row where <i>every</i> cell is a column name. Try again.";
         voice(wrongMsg);
         const fb =
           kind === "select_cell"   ? "Not that cell. Try again." :
@@ -456,8 +461,8 @@
       if (lessonIdx + 1 < LESSONS.length) {
         jumpToLesson(lessonIdx + 1);
       } else {
-        // 🎉 Tier 4: graduation fanfare BEFORE handing off to the Job.
-        Celebrate.graduate("🎉 Onboarding complete — welcome to the job");
+        // Tier 4: graduation fanfare BEFORE handing off to the Job.
+        Celebrate.graduate(SACore.art("party_popper") + " Onboarding complete. Welcome to the job");
         onGraduate();
       }
       return;
@@ -471,7 +476,7 @@
     // Re-clamp on each new line, then reveal the toggle only if it overflows.
     v.classList.add("is-clamped");
     const toggle = $("#a-voice-toggle");
-    toggle.textContent = "Show more ▾";
+    toggle.textContent = "Show more";
     // Measure after layout: scrollHeight > clientHeight means there's hidden text.
     requestAnimationFrame(() => {
       toggle.hidden = v.scrollHeight <= v.clientHeight + 2;
@@ -485,7 +490,7 @@
   }
   function feedback(text, kind) {
     const f = $("#a-feedback");
-    f.textContent = text; f.className = "feedback " + (kind || "neutral"); f.hidden = false;
+    f.innerHTML = text; f.className = "feedback " + (kind || "neutral"); f.hidden = false;
   }
   function clearFeedback() { const f = $("#a-feedback"); f.hidden = true; f.textContent = ""; }
   function lockSheet() { $("#a-sheet").classList.add("locked"); }
@@ -495,11 +500,11 @@
     $("#a-sheet").querySelectorAll("tr.selected").forEach((tr) => tr.classList.remove("selected"));
     $("#a-sheet").querySelectorAll("td.cell-selected").forEach((td) => td.classList.remove("cell-selected"));
     $("#a-sheet").querySelectorAll(".col-selected").forEach((el) => el.classList.remove("col-selected"));
-    $("#a-sheet").querySelectorAll(".option-card.option-selected").forEach((el) => el.classList.remove("option-selected"));
-    primary("Confirm →", false);
+    $("#a-sheet").querySelectorAll(".option-card.option-selected").forEach((el) => { el.classList.remove("option-selected"); el.classList.add("option-tried"); el.setAttribute("aria-pressed", "false"); });
+    primary("Confirm", false);
   }
 
-  // ----- Dev controls ---------------------------------------------------------
+  // ----- Show-the-answer control ---------------------------------------------------------
   function devReveal() {
     if (stage !== "practice") return;
     const rep = currentRep();
@@ -509,15 +514,15 @@
     if (kind === "select_cell") {
       const td = $("#a-sheet").querySelector(`td[data-addr="${answer}"]`);
       if (td) { td.classList.add("cell-highlight"); td.click(); }
-      feedback(`🛠 Dev: the answer is cell ${answer}.`, "neutral");
+      feedback(`The answer is cell ${answer}.`, "neutral");
     } else if (kind === "select_column") {
       const th = $("#a-sheet").querySelector(`th[data-col="${answer}"]`);
       if (th) { th.classList.add("col-highlight"); th.click(); }
-      feedback(`🛠 Dev: the answer is column ${answer}.`, "neutral");
+      feedback(`The answer is column ${answer}.`, "neutral");
     } else if (kind === "select_option") {
       const btn = $("#a-sheet").querySelector(`.option-card[data-opt="${answer}"]`);
       if (btn) { btn.classList.add("option-highlight"); btn.click(); }
-      feedback(`🛠 Dev: the answer is option "${answer}".`, "neutral");
+      feedback(`The answer is: ${btn ? btn.querySelector(".option-label").innerHTML : ""}`, "neutral");
     } else {
       const tr = $("#a-sheet").querySelector(`tr[data-row="${answer}"]`);
       if (tr) {
@@ -525,7 +530,7 @@
         const rh = tr.querySelector(".rowhead");
         if (rh) rh.click();
       }
-      feedback(`🛠 Dev: the answer is row ${answer}.`, "neutral");
+      feedback(`The answer is row ${answer}.`, "neutral");
     }
   }
 

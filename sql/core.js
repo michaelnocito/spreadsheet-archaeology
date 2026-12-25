@@ -37,6 +37,31 @@
     return OPS[op](left, right);
   }
 
+  // ----- 3D pictures (Fluent Emoji 3D by Microsoft, MIT) ----------------------
+  // art("light_bulb") -> a decorative <img>. The page sets SA_ART_BASE when it
+  // lives in a sub-folder. Objects only: no people, hands or faces.
+  const ART_BASE = window.SA_ART_BASE || "assets/art/";
+  function art(name, cls) {
+    return `<img class="art3d emo${cls ? " " + cls : ""}" src="${ART_BASE}${name}_3d_v01.webp" alt="" aria-hidden="true" width="20" height="20" decoding="async">`;
+  }
+
+  // Progress mark for lists: gray filled circle with a check, or an empty ring.
+  function mark(done) {
+    return done
+      ? `<span class="mark done" role="img" aria-label="Done"></span>`
+      : `<span class="mark todo" role="img" aria-label="Not done yet"></span>`;
+  }
+
+  // Show choices in a fresh order each time, so the right one has no usual spot.
+  function shuffled(list) {
+    const a = (list || []).slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
   const colLetter = (i) => String.fromCharCode(65 + i);
 
   // Pull the expected answer out of a check like "selected_header_row == 4"
@@ -202,16 +227,18 @@
   //   opts.onSelect    : callback(id)
   //   opts.highlight   : id to softly pre-highlight (guided / teach modes)
   //   opts.locked      : ignore clicks
+  //   Choices are shuffled on every render, except in locked worked examples.
   // Appends to host (so a reference sheet can be rendered above it first).
   function renderOptions(host, options, opts) {
     opts = opts || {};
     const wrap = document.createElement("div");
     wrap.className = "options" + (opts.locked ? " options-locked" : "");
-    (options || []).forEach((o) => {
+    (opts.locked ? (options || []) : shuffled(options)).forEach((o) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "option-card";
       btn.dataset.opt = o.id;
+      if (!opts.locked) btn.setAttribute("aria-pressed", "false");
       if (opts.highlight === o.id) btn.classList.add("option-highlight");
       btn.innerHTML =
         `<span class="option-label">${o.label}</span>` +
@@ -219,8 +246,9 @@
       btn.addEventListener("click", () => {
         if (opts.locked) return;
         wrap.querySelectorAll(".option-card.option-selected")
-          .forEach((c) => c.classList.remove("option-selected"));
+          .forEach((c) => { c.classList.remove("option-selected"); c.setAttribute("aria-pressed", "false"); });
         btn.classList.add("option-selected");
+        btn.setAttribute("aria-pressed", "true");
         if (opts.onSelect) opts.onSelect(o.id);
       });
       wrap.appendChild(btn);
@@ -242,6 +270,7 @@
   //   sql:"SELECT …"                  the query text (\n for line breaks)
   //   caption                         small label above the query ("What I ran")
   //   result:{ columns:[…], rows:[[…]] }   the returned table (named columns)
+  //   resultLabel                     heading over the grid (default "Result")
   //   resultNote                      small note under the grid ("3 rows")
   //   highlight:"sql"|"result"        glow a region (teach/guided "look here")
   // opts.highlight overrides artifact.highlight.
@@ -265,14 +294,14 @@
     const lits = [];
     html = html.replace(/'[^']*'/g, (m) => {
       lits.push(`<span class="sqlq-str">${m}</span>`);
-      return ` ${lits.length - 1} `;
+      return `\u0000${lits.length - 1}\u0000`;
     });
     const kw = SQL_KEYWORDS
       .map((k) => k.replace(/ /g, "\\s+"))
       .join("|");
     html = html.replace(new RegExp(`\\b(${kw})\\b`, "gi"),
       (m) => `<span class="sqlq-kw">${m}</span>`);
-    html = html.replace(/ (\d+) /g, (_, i) => lits[Number(i)]);
+    html = html.replace(/\u0000(\d+)\u0000/g, (_, i) => lits[Number(i)]);
     return html;
   }
 
@@ -293,20 +322,22 @@
     if (a.result && a.result.columns) {
       const cols = a.result.columns;
       const rows = a.result.rows || [];
+      // Number columns line up on the right; a missing value prints as NULL.
+      const isNum = (ci) => rows.length > 0 && rows.every((r) => r[ci] === null || typeof r[ci] === "number");
       html += `<div class="sqlq-result${on("result")}">`;
-      html += `<div class="sqlq-result-label">▾ Result</div>`;
+      html += `<div class="sqlq-result-label">${esc(a.resultLabel || "Result")}</div>`;
       html += `<table class="sqlq-table"><thead><tr>` +
-        cols.map((c) => `<th>${esc(c)}</th>`).join("") +
+        cols.map((c, ci) => `<th${isNum(ci) ? ' class="num"' : ""}>${esc(c)}</th>`).join("") +
         `</tr></thead><tbody>` +
         rows.map((r) => `<tr>` +
-          cols.map((_, ci) => `<td>${esc(r[ci])}</td>`).join("") +
+          cols.map((_, ci) => `<td${isNum(ci) ? ' class="num"' : ""}>${r[ci] === null ? '<span class="null">NULL</span>' : esc(r[ci])}</td>`).join("") +
           `</tr>`).join("") +
         `</tbody></table>`;
       if (a.resultNote) html += `<div class="sqlq-result-note">${a.resultNote}</div>`;
       html += `</div>`;
     } else if (a.result) {
       // result present but explicitly empty — the classic "= NULL returns nothing".
-      html += `<div class="sqlq-result${on("result")}"><div class="sqlq-result-label">▾ Result</div>
+      html += `<div class="sqlq-result${on("result")}"><div class="sqlq-result-label">Result</div>
         <div class="sqlq-empty">${a.resultNote || "(0 rows)"}</div></div>`;
     }
 
@@ -321,5 +352,5 @@
     return renderSheet(host, artifact, opts);
   }
 
-  window.SACore = { evalCheck, colLetter, renderSheet, renderOptions, renderQuery, renderRef, rhsValue };
+  window.SACore = { art, mark, evalCheck, colLetter, renderSheet, renderOptions, renderQuery, renderRef, rhsValue };
 })();

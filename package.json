@@ -1,7 +1,7 @@
 {
   "name": "spreadsheet-archaeology",
-  "version": "1.0.0",
-  "description": "*A day-in-the-life data-analyst job sim. Setting: **Week One** on the job.*",
+  "version": "2.0.0",
+  "description": "A job simulator for everyday Excel, SQL and Tableau work: ten training modules and five messy files per track.",
   "main": "academy.js",
   "scripts": {
     "test": "playwright test"

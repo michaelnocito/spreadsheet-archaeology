@@ -6,7 +6,7 @@
  *   2. ACADEMY  — Sam teaches the skill                            (academy.js)
  *   3. JOB      — apply it under the Predecessor's mess            (engine.js)
  *
- * Also wires the Curriculum panel (curriculum.js) — beta-nav AND dev controls.
+ * Also wires the Curriculum panel (curriculum.js).
  * Curriculum can jump straight to any built lesson or wave from any screen.
  * ========================================================================== */
 
@@ -24,6 +24,25 @@
     document.getElementById("job-screen").hidden = screen !== "job-screen";
     // Top-bar orientation chips are noise on the welcome screen.
     document.querySelector(".orient").classList.toggle("on-welcome", phase === "welcome");
+    measureBar();
+  }
+
+  // Move focus to the new screen's heading, so keyboard and screen reader users
+  // start where the change happened. Skipped on the first load.
+  let loaded = false;
+  function focusHeading(screenId) {
+    if (!loaded) { loaded = true; return; }
+    const h = document.querySelector("#" + screenId + " h1");
+    if (!h) return;
+    h.tabIndex = -1;
+    h.focus({ preventScroll: true });
+  }
+
+  // The bar wraps to two rows on some widths: tell the CSS how tall it is, so
+  // the sticky brief and jumps to a heading stay clear of it.
+  function measureBar() {
+    const bar = document.querySelector(".topbar");
+    document.documentElement.style.setProperty("--toph", bar.offsetHeight + "px");
   }
 
   function goWelcome() {
@@ -33,6 +52,7 @@
       onJumpWave: (i) => startJob(i)
     });
     show("welcome-screen");
+    focusHeading("welcome-screen");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -42,12 +62,14 @@
       initialLesson: idx || 0,
       onGraduate: () => startJob(0)
     });
+    focusHeading("academy-screen");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function startJob(idx) {
     show("job-screen");
-    Job.start(idx || 0);
+    Job.start(idx || 0, { onDone: goWelcome });
+    focusHeading("job-screen");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -55,7 +77,7 @@
     // Welcome first.
     goWelcome();
 
-    // Curriculum / dev panel (visible from every screen)
+    // Curriculum panel (reachable from every screen)
     Curriculum.init({
       onJumpLesson: (i) => startAcademy(i),
       onJumpWave: (i) => startJob(i),
@@ -68,5 +90,7 @@
       },
       onRestart: () => goWelcome()
     });
+    window.addEventListener("resize", measureBar);
+    window.addEventListener("load", measureBar);
   });
 })();

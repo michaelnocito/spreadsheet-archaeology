@@ -30,10 +30,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="light" />
-  <title>Getting It Wrong Gets You There Faster — Week One</title>
+  <title>Getting It Wrong Gets You There Faster: Excel job simulator</title>
 <link rel="canonical" href="https://michaelnocito.github.io/spreadsheet-archaeology/">
-  <meta name="description" content="A day-in-the-life data job sim. Train in the boot camp, then de-curse inherited spreadsheets on the job. Getting it wrong gets you there faster." />
-  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="Practice everyday Excel habits in a first-week-at-work story. Ten short training modules, then five messy files to put right." />
+  <link rel="stylesheet" href="styles.css?v=2" />
 <style>
     /* site-standards plain v01 (2026-12-01): skip link, breadcrumb, site nav, privacy choices for non-Candy pages. Inherits the page's colors. */
     .sn-skip{position:absolute;left:12px;top:-80px;z-index:1000;min-height:44px;box-sizing:border-box;padding:12px 16px;border-radius:999px;background:#fff;color:#111;font:700 15px/1.2 system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.3);text-decoration:none}
@@ -72,7 +72,7 @@
 
 
 
-<!-- soft-modern:start --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+<!-- soft-modern:start --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Cousine:wght@400;700&display=swap" rel="stylesheet"><style>
 /* soft modern common v01 (2026-12-21): sparkle, 3D art and motion shared by the public app sites. Fluent Emoji 3D art (Microsoft, MIT). */
 .burst{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:9999}
 .burst i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#1aa3c7;animation:smburst .55s cubic-bezier(.2,.7,.3,1) forwards}
@@ -103,37 +103,29 @@ html h3,html h4{letter-spacing:-.01em}
 .logo,.kf-glyph,.kf-feat-ic{background:linear-gradient(145deg,#dff3fa,#bfe8f5)!important}
 @media (hover:hover){.welcome-card li:hover,.kf-pickbtn:hover,.kf-fieldbtn:hover{transform:translateY(-2px)}}
 .welcome-card li,.kf-pickbtn,.kf-fieldbtn{transition:transform .2s ease,border-color .2s ease}
-/* Spreadsheet Archaeology art (v01): 3D track mark in place of the grid glyph */
-.logo{font-size:0!important;color:transparent!important}
-.logo::before{content:"";width:28px;height:28px;background:url(assets/art/ledger_3d_v01.webp) center/contain no-repeat;filter:drop-shadow(0 3px 4px rgba(20,40,70,.18))}
-.welcome-logo::before{animation:smbob 5s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.welcome-logo::before{animation:none}}
-.welcome-logo::before{width:36px;height:36px}
-.syl-section h4{justify-content:flex-start!important;gap:6px}
-.syl-section h4>:last-child{margin-left:auto}
 /* reduced motion v01 (2026-12-21): no card tilt and no 3D art hover motion when the visitor asks for less motion, even if the setting changes after the page loads. */
 @media (prefers-reduced-motion:reduce){html [data-tilt],html [data-sm-tilt],html a.tool[style*="perspective"],html .art3d{transform:none!important}}
 </style><!-- soft-modern:end -->
+<link rel="stylesheet" href="assets/look.css?v=2" />
 </head>
-<body>
+<body data-track="excel">
 <a class="sn-skip" href="#main">Skip to content</a>
   <!-- Phase-aware orientation bar (both screens share it) -->
   <header class="topbar">
     <div data-site-crumb></div>
     <div class="brand">
-      <a href="tableau/" title="Switch to the Tableau track" style="display:inline-flex;align-items:center;text-decoration:none;font-size:13px;font-weight:700;color:#0E7490;white-space:nowrap;margin-right:2px;">Tableau&nbsp;→</a>
-      <a href="sql/" title="Switch to the SQL track" style="display:inline-flex;align-items:center;text-decoration:none;font-size:13px;font-weight:700;color:#0E7490;white-space:nowrap;margin-right:2px;">SQL&nbsp;→</a>
-      <span class="logo">▦</span>
+      <span class="logo" aria-hidden="true"></span>
       <div class="brand-text">
         <strong>Getting It Wrong Gets You There Faster</strong>
         <span class="sub">Spreadsheet Archaeology · Excel track</span>
       </div>
     </div>
+    <nav class="tracks" aria-label="Skill tracks"><a href="./" aria-current="page">Excel</a><a href="sql/">SQL</a><a href="tableau/">Tableau</a></nav>
     <div class="orient">
-      <span id="phase-chip" class="phase-chip phase-academy">ACADEMY</span>
-      <span class="habit-chip">🎯 <span id="habit">—</span></span>
+      <span id="phase-chip" class="phase-chip phase-academy">Onboarding</span>
+      <span class="habit-chip"><img class="art3d emo" src="assets/art/bullseye_3d_v01.webp" alt="" aria-hidden="true" width="20" height="20" decoding="async"> <span id="habit"></span></span>
       <div class="progress-wrap">
-        <span id="wave-count" class="wave-count">—</span>
+        <span id="wave-count" class="wave-count"></span>
         <span id="progress" class="progress"></span>
       </div>
     </div>
@@ -150,13 +142,13 @@ html h3,html h4{letter-spacing:-.01em}
   <div id="job-screen" hidden>
     <div class="stage">
       <aside class="rail">
-        <!-- BRIEF first: stakeholder-style task brief, reads as the directive. -->
+        <!-- The brief comes first: the ask, then the one thing to do. -->
         <section class="brief-card brief-job">
           <div class="brief-eyebrow-row">
-            <span class="brief-eyebrow">📋 Task brief</span>
-            <button id="job-restart" class="brief-restart" type="button" title="Start this file over from the beginning">↺ Restart file</button>
+            <span class="brief-eyebrow"><img class="art3d emo" src="assets/art/clipboard_3d_v01.webp" alt="" aria-hidden="true" width="20" height="20" decoding="async"> Task brief</span>
+            <button id="job-restart" class="brief-restart" type="button" title="Start this file over from the beginning">Restart file</button>
           </div>
-          <h2 id="job-brief-title" class="brief-title">Cursed file</h2>
+          <h1 id="job-brief-title" class="brief-title">On the job</h1>
           <div id="job-brief-stage" class="brief-stage">On the job</div>
           <!-- ALWAYS VISIBLE: the ask (stakeholder request) → the directive -->
           <div id="job-brief-ask" class="brief-ask" hidden></div>
@@ -171,7 +163,7 @@ html h3,html h4{letter-spacing:-.01em}
                 <div class="brief-sublabel">Your checklist</div>
                 <ol id="job-brief-checklist" class="brief-checklist"></ol>
               </div>
-              <p class="file-line">📄 Open: <span id="filename" class="filename">—</span></p>
+              <p class="file-line"><img class="art3d emo" src="assets/art/page_facing_up_3d_v01.webp" alt="" aria-hidden="true" width="20" height="20" decoding="async"> Open: <span id="filename" class="filename"></span></p>
               <div id="job-brief-tip" class="brief-tip" hidden></div>
             </div>
           </details>
@@ -179,43 +171,37 @@ html h3,html h4{letter-spacing:-.01em}
 
         <section class="voice">
           <div class="voice-head">
-            <span class="avatar">🫥</span>
+            <span class="avatar"><img class="art3d emo" src="assets/art/briefcase_3d_v01.webp" alt="" aria-hidden="true" width="20" height="20" decoding="async"></span>
             <div>
               <strong>The Predecessor</strong>
               <span class="role">had the desk before you</span>
             </div>
           </div>
           <div id="predecessor-body" class="voice-body mood-intro is-clamped"></div>
-          <button id="predecessor-toggle" class="voice-toggle" type="button" hidden>Show more ▾</button>
+          <button id="predecessor-toggle" class="voice-toggle" type="button" hidden>Show more</button>
         </section>
       </aside>
 
       <section class="work">
         <div class="work-head">
-          <span class="tab">📊 <span class="tab-name">file</span></span>
+          <span class="tab"><img class="art3d emo" src="assets/art/bar_chart_3d_v01.webp" alt="" aria-hidden="true" width="20" height="20" decoding="async"> <span class="tab-name">file</span></span>
           <span id="job-work-hint" class="hint-muted"></span>
         </div>
         <div id="sheet" class="sheet"></div>
-        <div id="feedback" class="feedback" hidden></div>
-        <!-- Help sits below the table — close to where the player is working. -->
+        <div id="feedback" class="feedback" role="status" hidden></div>
+        <!-- Help sits below the table, close to where the player is working. -->
         <section class="help help-inline">
-          <button id="help-btn" class="help-btn">🆘 Ask the Predecessor for backup</button>
+          <button id="help-btn" class="help-btn"><img class="art3d emo" src="assets/art/light_bulb_3d_v01.webp" alt="" aria-hidden="true" width="20" height="20" decoding="async"> Ask the Predecessor for backup</button>
           <ul id="help-list" class="help-list"></ul>
         </section>
         <div class="action-row">
-          <button id="primary" class="primary" disabled>Confirm →</button>
+          <button id="primary" class="primary" disabled>Confirm</button>
         </div>
         <div id="slice-note" class="slice-note" hidden>
-          <strong>✅ Two weeks, done.</strong>
-          You trained all ten skills in the Academy, then de-cursed five of the
-          Predecessor's files — orienting, fixing types, working on copies,
-          documenting, and getting the ask right. You left every file better than
-          you found it. That's the whole job.
-          <p class="book-note">You rebuilt those files by reading what each formula
-          was doing. <em>Excel for Analysts</em> is 95 pages built the same way, every
-          formula shown from the inside out rather than pasted in finished, so you can
-          do it on a workbook you did not write.
-          <a href="https://michaelnocito.gumroad.com/l/excel-for-analysts" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','book_click',{from:'spreadsheet-archaeology'})">Download the free guide here &rarr;</a></p>
+          <img class="art3d done-pic" src="assets/art/trophy_3d_v01.webp" alt="" aria-hidden="true" width="84" height="84" decoding="async">
+          <h2>All ten modules and all five files, done.</h2>
+          <p>You found the real header row, caught numbers stored as text, worked on a copy, wrote down what the columns mean and asked what was needed before you built anything. Every file is in better shape than you found it. That is the whole job.</p>
+          <p class="book-note"><b>Keep going:</b> <a href="https://michaelnocito.github.io/analyst-prep-kit/excel/">Skill by Skill Excel kit</a> or <a href="https://michaelnocito.gumroad.com/l/excel-for-analysts?utm_source=spreadsheet-archaeology&amp;utm_medium=app&amp;utm_campaign=excel-for-analysts" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','book_click',{from:'spreadsheet-archaeology'})">Excel for Analysts on Gumroad</a>, the book that explains each formula from the inside out.</p>
         </div>
       </section>
     </div>
@@ -223,33 +209,28 @@ html h3,html h4{letter-spacing:-.01em}
   </main>
 
   <footer class="foot">
-    <span>Getting it wrong gets you there faster.</span>
-    <span class="build">Build: <span id="build-ts">—</span></span>
-  <div data-site-nav></div>
-</footer>
+    <div data-site-nav></div>
+  </footer>
 
-  <script>window.BUILD_TS = "Jun 1, 2026 · progress tracking + start-over";
-    window.addEventListener("DOMContentLoaded", () => {
-      document.getElementById("build-ts").textContent = window.BUILD_TS;
-    });
-  </script>
-  <script src="core.js"></script>
-  <script src="celebrate.js"></script>
-  <script src="progress.js"></script>
-  <script src="lessons.js"></script>
-  <script src="waves.js"></script>
-  <script src="welcome.js"></script>
-  <script src="academy.js"></script>
-  <script src="engine.js"></script>
-  <script src="curriculum.js"></script>
-  <script src="app.js"></script>
-<script>window.SITE_NAV = {crumb:['Michael Nocito','https://michaelnocito.github.io/','Spreadsheet Archaeology · Excel'],legal:'Free to use. Names and data are fictional. © 2026 Michael Nocito'};</script>
+  <script>window.SA_ART_BASE = "assets/art/";</script>
+  <script src="core.js?v=2"></script>
+  <script src="celebrate.js?v=2"></script>
+  <script src="progress.js?v=2"></script>
+  <script src="lessons.js?v=2"></script>
+  <script src="waves.js?v=2"></script>
+  <script src="welcome.js?v=2"></script>
+  <script src="academy.js?v=2"></script>
+  <script src="engine.js?v=2"></script>
+  <script src="curriculum.js?v=2"></script>
+  <script src="app.js?v=2"></script>
+<script>window.SITE_NAV = {crumb:['Michael Nocito','https://michaelnocito.github.io/','Spreadsheet Archaeology · Excel'],legal:'Names and data are fictional. © 2026 Michael Nocito · v2.0'};</script>
 <script>
 /* site-standards plain v01 (2026-12-01): breadcrumb + site nav with Privacy choices for non-Candy pages.
    Page sets window.SITE_NAV = {crumb:[label, href, current], links:[[label, href], ...], privacy:url, legal:'line'} first.
    Placeholders: <div data-site-crumb></div> and <div data-site-nav></div> (inside the page's <footer>). */
 (function () {
   var HOME = 'https://michaelnocito.github.io/';
+  var HUB = HOME + 'analyst-prep-kit/';
   var cfg = window.SITE_NAV || {};
   var open = false;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -260,16 +241,17 @@ html h3,html h4{letter-spacing:-.01em}
     return '<nav class="sn-crumb" aria-label="Breadcrumb"><ol><li><a href="' + esc(c[1]) + '"><span aria-hidden="true">‹</span> ' + esc(c[0]) + '</a></li><li aria-hidden="true">/</li><li aria-current="page">' + esc(c[2]) + '</li></ol></nav>';
   }
   function nav() {
-    var links = cfg.links || [['Home', HOME], ['Privacy', PRIV], ['Contact', 'https://michaelnocito.github.io/analyst-prep-kit/contact.html']];
+    var links = cfg.links || [['Home', HOME], ['Skill by Skill', HUB], ['References', HOME + 'references/'], ['Privacy', PRIV], ['Contact', HUB + 'contact.html']];
     return '<div class="sn-foot"><nav aria-label="Site"><ul>' +
       links.map(function (l) { return '<li><a href="' + esc(l[1]) + '">' + esc(l[0]) + '</a></li>'; }).join('') +
       '<li class="sn-wide"><button type="button" data-sn="choices" aria-expanded="false" aria-controls="sn-choices">Privacy choices</button></li></ul></nav>' +
       '<div class="sn-choices" id="sn-choices" hidden><h3>Privacy choices</h3>' +
-      '<p>This site counts visits with Google Analytics so I can see which pages help. It never sees what you type, and anything you save stays on this device.</p>' +
+      '<p>This site counts visits with Google Analytics so I can see which pages help. It never sees your answers, and anything you save stays on this device unless you sign in.</p>' +
       '<button type="button" class="sn-switch" role="switch" data-sn="ga" aria-checked="' + !gaOff() + '"><span>Count my visits</span><span class="sn-knob" aria-hidden="true"></span></button>' +
       '<p>This choice applies on this device to every page of the site, starting with the next page you open. See the <a href="' + esc(PRIV) + '">privacy policy</a>.</p>' +
       '<p class="sn-live" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p></div>' +
-      '<p class="sn-legal">' + esc(cfg.legal || 'Free to use. © 2026 Michael Nocito') + '</p></div>';
+      '<p class="sn-legal">' + esc(cfg.legal || '© 2026 Michael Nocito') + '</p>' +
+      '<p class="sn-legal">Content design by Michael Nocito · Drafted with Claude (AI) · <a href="' + HUB + 'how-this-is-made.html">How this is made</a> · <a href="mailto:hello.michaelnocito@gmail.com">Report an error</a> · Art: <a href="https://github.com/microsoft/fluentui-emoji">Fluent Emoji</a> by Microsoft (MIT)</p></div>';
   }
   window.snCrumb = crumb; window.snNav = nav;
   document.addEventListener('click', function (e) {
@@ -302,7 +284,7 @@ html h3,html h4{letter-spacing:-.01em}
 
 
 
-<!-- soft-modern-js:start --><script>window.SM_CFG={"art": {"🎉": "party_popper", "🛠": "hammer_and_wrench", "📋": "clipboard", "🎓": "graduation_cap", "🔒": "locked", "🔓": "unlocked", "🎯": "bullseye", "💼": "briefcase", "💡": "light_bulb", "🧭": "compass", "🔁": "repeat_button", "📖": "open_book", "🔔": "bell", "📄": "page_facing_up", "📊": "bar_chart", "📈": "chart_increasing", "🗄": "file_cabinet", "☕": "hot_beverage", "👀": "eyes", "🙋": "person_raising_hand"}, "scope": "body", "base": "assets/art/"};</script><script>
+<!-- soft-modern-js:start --><script>window.SM_CFG={};</script><script>
 /* soft modern apps v01 (2026-12-21): the homepage motion for the public app sites. Press sparkle, 3D art in place of chosen emoji, scroll reveal and desktop card tilt. Settings come from window.SM_CFG. All motion is off with reduced motion. */
 (function(){
 const C=window.SM_CFG||{},rm=matchMedia('(prefers-reduced-motion: reduce)');
