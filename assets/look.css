@@ -237,3 +237,7 @@ h1:focus,h1:focus-visible{outline:none!important}
 }
 @media (max-width:389px){.tracks a{font-size:13px;padding:0 6px}.stepper .step-label{display:none}.stepper .is-active .step-label{display:inline}}
 @media (prefers-reduced-motion:reduce){.welcome-pic::before{animation:none}}
+
+/* The note under a choice explains it, so it shows only after that choice was tried or the question is done. */
+.option-note{display:none}
+.options-locked .option-note,.locked .option-note,.option-tried .option-note{display:block}

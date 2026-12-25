@@ -282,7 +282,7 @@
     sheet.querySelectorAll("tr.selected").forEach((tr) => tr.classList.remove("selected"));
     sheet.querySelectorAll(".col-selected").forEach((el) => el.classList.remove("col-selected"));
     sheet.querySelectorAll("td.cell-selected").forEach((td) => td.classList.remove("cell-selected"));
-    sheet.querySelectorAll(".option-card.option-selected").forEach((el) => { el.classList.remove("option-selected"); el.setAttribute("aria-pressed", "false"); });
+    sheet.querySelectorAll(".option-card.option-selected").forEach((el) => { el.classList.remove("option-selected"); el.classList.add("option-tried"); el.setAttribute("aria-pressed", "false"); });
     setPrimary("Confirm", false);
   }
 

@@ -496,7 +496,7 @@
     $("#a-sheet").querySelectorAll("tr.selected").forEach((tr) => tr.classList.remove("selected"));
     $("#a-sheet").querySelectorAll("td.cell-selected").forEach((td) => td.classList.remove("cell-selected"));
     $("#a-sheet").querySelectorAll(".col-selected").forEach((el) => el.classList.remove("col-selected"));
-    $("#a-sheet").querySelectorAll(".option-card.option-selected").forEach((el) => { el.classList.remove("option-selected"); el.setAttribute("aria-pressed", "false"); });
+    $("#a-sheet").querySelectorAll(".option-card.option-selected").forEach((el) => { el.classList.remove("option-selected"); el.classList.add("option-tried"); el.setAttribute("aria-pressed", "false"); });
     primary("Confirm", false);
   }
 
