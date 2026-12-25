@@ -256,5 +256,56 @@
     host.appendChild(wrap);
   }
 
-  window.SACore = { art, mark, evalCheck, colLetter, renderSheet, renderOptions, rhsValue };
+  // ----- Shared screen helpers -------------------------------------------------
+  const isPhone = () =>
+    typeof window.matchMedia === "function" && window.matchMedia("(max-width: 720px)").matches;
+
+  // A long note folds to a few lines, fades at the cut and gets "Show more".
+  // A note that fits is left alone: no fold, no fade, no button.
+  function fitNote(box, toggle) {
+    box.classList.add("is-clamped");
+    const long = box.scrollHeight > box.clientHeight + 2;
+    box.classList.toggle("is-clamped", long);
+    if (!toggle) return;
+    toggle.textContent = "Show more";
+    toggle.hidden = !long;
+  }
+
+  // The left column can be taller than the window. The CSS needs its height to
+  // let it scroll with the page until its last line shows, and only then stick.
+  function watchRail(rail) {
+    if (!rail) return;
+    const set = () => rail.style.setProperty("--railh", rail.offsetHeight + "px");
+    set();
+    if (typeof ResizeObserver === "function") new ResizeObserver(set).observe(rail);
+  }
+
+  // On phones the brief is a screen away from the file, so the question is
+  // repeated right above the choices (or above the sheet you click in).
+  // The CSS shows it on narrow screens only. Call with no task to take it away.
+  function placeQuestion(host, task, prompt) {
+    const old = host.parentNode.querySelector(".ask-here");
+    if (old) old.remove();
+    if (!task) return;
+    const box = document.createElement("div");
+    box.className = "ask-here";
+    box.innerHTML = `<span class="ask-eyebrow">Your question</span><p class="ask-here-do">${task}</p>` +
+      (prompt ? `<p class="ask-here-more">${prompt}</p>` : "");
+    const choices = host.querySelector(".options");
+    if (choices) host.insertBefore(box, choices);
+    else host.parentNode.insertBefore(box, host);
+  }
+
+  // Phones: bring a new step into view. With a question on screen, start at the
+  // file when both fit; otherwise keep the question in the middle of the screen.
+  function showStep(top, question) {
+    if (!isPhone() || !top) return;
+    const y = (el) => window.scrollY + el.getBoundingClientRect().top - 12;
+    let to = y(top);
+    if (question) to = Math.max(to, y(question) - window.innerHeight * 0.4);
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: Math.max(0, to), behavior: calm ? "auto" : "smooth" });
+  }
+
+  window.SACore = { isPhone, fitNote, watchRail, placeQuestion, showStep, art, mark, evalCheck, colLetter, renderSheet, renderOptions, rhsValue };
 })();

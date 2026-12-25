@@ -96,14 +96,26 @@
   // Soft green pulse ring on an element (rect-shaped).
   function pulse(el) {
     if (!el) return;
-    const r = el.getBoundingClientRect();
     const ring = document.createElement("div");
     ring.className = "fx-pulse";
-    ring.style.left = (window.scrollX + r.left - 4) + "px";
-    ring.style.top = (window.scrollY + r.top - 4) + "px";
-    ring.style.width = (r.width + 8) + "px";
-    ring.style.height = (r.height + 8) + "px";
+    ring.style.borderRadius = ((parseFloat(getComputedStyle(el).borderTopLeftRadius) || 4) + 4) + "px";
+    // The right answer opens its note and Sam's text changes, so the element can
+    // grow or move while the ring shows. Follow it instead of measuring once.
+    const place = () => {
+      if (!el.isConnected) { ring.remove(); return; }
+      const r = el.getBoundingClientRect();
+      ring.style.left = (window.scrollX + r.left - 4) + "px";
+      ring.style.top = (window.scrollY + r.top - 4) + "px";
+      ring.style.width = (r.width + 8) + "px";
+      ring.style.height = (r.height + 8) + "px";
+    };
+    const follow = () => {
+      if (!ring.isConnected) return;
+      place();
+      requestAnimationFrame(follow);
+    };
     document.body.appendChild(ring);
+    follow();
     setTimeout(() => ring.remove(), 700);
   }
 
