@@ -2,7 +2,7 @@
  * Getting It Wrong Gets You There Faster — PLAYER PROGRESS (local, per-game)
  * ----------------------------------------------------------------------------
  * Tracks which modules + waves the player has actually COMPLETED, so the
- * syllabus can show ✅ for done vs ○ for "available, not played yet" — and so
+ * syllabus can show a check for done and a ring for "available, not played yet" — and so
  * "Start over" has something real to reset.
  *
  * Persisted in localStorage. IMPORTANT: both archaeology games are served from

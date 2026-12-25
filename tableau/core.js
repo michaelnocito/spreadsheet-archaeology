@@ -37,6 +37,31 @@
     return OPS[op](left, right);
   }
 
+  // ----- 3D pictures (Fluent Emoji 3D by Microsoft, MIT) ----------------------
+  // art("light_bulb") -> a decorative <img>. The page sets SA_ART_BASE when it
+  // lives in a sub-folder. Objects only: no people, hands or faces.
+  const ART_BASE = window.SA_ART_BASE || "assets/art/";
+  function art(name, cls) {
+    return `<img class="art3d emo${cls ? " " + cls : ""}" src="${ART_BASE}${name}_3d_v01.webp" alt="" aria-hidden="true" width="20" height="20" decoding="async">`;
+  }
+
+  // Progress mark for lists: gray filled circle with a check, or an empty ring.
+  function mark(done) {
+    return done
+      ? `<span class="mark done" role="img" aria-label="Done"></span>`
+      : `<span class="mark todo" role="img" aria-label="Not done yet"></span>`;
+  }
+
+  // Show choices in a fresh order each time, so the right one has no usual spot.
+  function shuffled(list) {
+    const a = (list || []).slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
   const colLetter = (i) => String.fromCharCode(65 + i);
 
   // Pull the expected answer out of a check like "selected_header_row == 4"
@@ -202,16 +227,18 @@
   //   opts.onSelect    : callback(id)
   //   opts.highlight   : id to softly pre-highlight (guided / teach modes)
   //   opts.locked      : ignore clicks
+  //   Choices are shuffled on every render, except in locked worked examples.
   // Appends to host (so a reference sheet can be rendered above it first).
   function renderOptions(host, options, opts) {
     opts = opts || {};
     const wrap = document.createElement("div");
     wrap.className = "options" + (opts.locked ? " options-locked" : "");
-    (options || []).forEach((o) => {
+    (opts.locked ? (options || []) : shuffled(options)).forEach((o) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "option-card";
       btn.dataset.opt = o.id;
+      if (!opts.locked) btn.setAttribute("aria-pressed", "false");
       if (opts.highlight === o.id) btn.classList.add("option-highlight");
       btn.innerHTML =
         `<span class="option-label">${o.label}</span>` +
@@ -219,8 +246,9 @@
       btn.addEventListener("click", () => {
         if (opts.locked) return;
         wrap.querySelectorAll(".option-card.option-selected")
-          .forEach((c) => c.classList.remove("option-selected"));
+          .forEach((c) => { c.classList.remove("option-selected"); c.setAttribute("aria-pressed", "false"); });
         btn.classList.add("option-selected");
+        btn.setAttribute("aria-pressed", "true");
         if (opts.onSelect) opts.onSelect(o.id);
       });
       wrap.appendChild(btn);
@@ -304,7 +332,7 @@
           .join("");
         html += `<div class="viz-marks${on("marks")}">
           <div class="viz-marks-head">Marks</div>
-          <div class="viz-marks-type">▾ ${a.marks.type || "Automatic"}</div>
+          <div class="viz-marks-type">${a.marks.type || "Automatic"}</div>
           <div class="viz-marks-btns"><span>Color</span><span>Size</span><span>Label</span><span>Detail</span></div>
           ${f}
         </div>`;
@@ -352,5 +380,5 @@
     return renderSheet(host, artifact, opts);
   }
 
-  window.SACore = { evalCheck, colLetter, renderSheet, renderOptions, renderViz, renderRef, rhsValue };
+  window.SACore = { art, mark, evalCheck, colLetter, renderSheet, renderOptions, renderViz, renderRef, rhsValue };
 })();

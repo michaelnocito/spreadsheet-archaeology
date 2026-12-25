@@ -26,13 +26,13 @@
 
   const LS_KEY = "sa.sound";
   // default ON — user-gesture gate is handled by armAudio() on first click
-  if (localStorage.getItem(LS_KEY) === null) localStorage.setItem(LS_KEY, "1");
+  try { if (localStorage.getItem(LS_KEY) === null) localStorage.setItem(LS_KEY, "1"); } catch (_) { /* storage blocked */ }
 
   let ac = null;
   let armed = false;
 
-  function isSoundOn() { return localStorage.getItem(LS_KEY) !== "0"; }
-  function setSoundOn(on) { localStorage.setItem(LS_KEY, on ? "1" : "0"); }
+  function isSoundOn() { try { return localStorage.getItem(LS_KEY) !== "0"; } catch (_) { return true; } }
+  function setSoundOn(on) { try { localStorage.setItem(LS_KEY, on ? "1" : "0"); } catch (_) { /* storage blocked */ } }
 
   function armAudio() {
     if (armed) return;
@@ -110,6 +110,7 @@
   // Toast banner: slides from top, holds, fades.
   function toast(text, kind) {
     const t = document.createElement("div");
+    t.setAttribute("role", "status");
     t.className = "fx-toast " + (kind || "good");
     t.innerHTML = text;
     document.body.appendChild(t);
@@ -123,8 +124,9 @@
 
   // Soft confetti: ~N small colored squares fall + drift + fade.
   function confetti(level) {
+    if (typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const N = level === "big" ? 60 : 28;
-    const COLORS = ["#0E7490", "#1a7f37", "#e3b97a", "#9a6700", "#6639ba", "#cf222e"];
+    const COLORS = ["#6fd3ee", "#1aa3c7", "#0a5f78", "#ffc27a", "#c3a4ea", "#b5e58a"];
     const W = window.innerWidth;
     const root = document.createElement("div");
     root.className = "fx-confetti-root";
@@ -153,13 +155,13 @@
   function moduleDone(text) {
     armAudio();
     chimeModule();
-    toast(text || "🎓 Module cleared", "good");
+    toast(text || "Module done", "good");
     confetti("soft");
   }
   function graduate(text) {
     armAudio();
     chimeGraduate();
-    toast(text || "🎉 Onboarding complete — welcome to the job", "big");
+    toast(text || "Onboarding complete. Welcome to the job", "big");
     confetti("big");
   }
 

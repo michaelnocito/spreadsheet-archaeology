@@ -1,6 +1,6 @@
 /* ============================================================================
  * Getting It Wrong Gets You There Faster — styles
- * A believable, calm analyst workstation. Light, low-clutter, action always
+ * A believable, calm workspace. Light, low-clutter, action always
  * visible. The sheet and the single primary button never get covered.
  * ========================================================================== */
 
@@ -547,7 +547,7 @@ body {
 .syl-item.is-built { cursor: pointer; transition: background .12s, border-color .12s; }
 .syl-item.is-built:hover { background: #E0F5F9; border-color: #A5E1ED; }
 .syl-item.is-locked { color: var(--dim); background: #F1F3F5; }
-/* Available-but-unplayed: the ○ reads as a muted "to-do", distinct from a ✅. */
+/* Available-but-unplayed: a muted to-do ring, distinct from done. */
 .syl-item.is-built:not(.is-done) .syl-icon { color: var(--dim); }
 .syl-item.is-done { background: #f2fbf5; border-color: #bfe6cd; }
 .syl-icon { width: 18px; text-align: center; }
@@ -682,7 +682,7 @@ body {
 
 /* ============================================================================
  * TABLEAU WORKSPACE MOCKUP (SACore.renderViz) — display-only reference picture
- * Calm-analyst skin + Tableau's signature blue (dimension) / green (measure)
+ * Calm skin + Tableau's signature blue (dimension) / green (measure)
  * pill colors. Non-interactive: the player acts via the option cards below it.
  * ========================================================================== */
 :root {
@@ -815,7 +815,7 @@ body {
 /* The ask relocated to lead the work area, directly under the workbook tab. */
 .brief-ask-lead { margin: 2px 0 12px; }
 
-/* ↺ Restart control in the brief eyebrow — start the current module/file over. */
+/* Restart control in the brief eyebrow — start the current module/file over. */
 .brief-eyebrow-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
 .brief-eyebrow-row .brief-eyebrow { margin-bottom: 0; }
 .brief-restart {
