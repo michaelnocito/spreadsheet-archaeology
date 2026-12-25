@@ -47,8 +47,7 @@
     }
     // Steps & context: open on desktop, collapsed on narrow screens.
     const more = $("#job-brief-more");
-    if (more) more.open = !(typeof window.matchMedia === "function" &&
-      window.matchMedia("(max-width: 720px)").matches);
+    if (more) more.open = !SACore.isPhone();
     if (WAVE.task && WAVE.task.directive) {
       $("#job-brief-task").innerHTML =
         `<span class="task-icon">${SACore.art("bullseye")}</span><span class="task-do">${WAVE.task.directive}</span>`;
@@ -86,6 +85,7 @@
       $("#job-brief-tip").hidden = true;
     }
     renderArtifact();
+    SACore.placeQuestion($("#sheet"), WAVE.task.directive, WAVE.task.prompt);
     renderHelp();
     clearFeedback();
     $("#sheet").classList.remove("locked");
@@ -113,13 +113,7 @@
     const box = $("#predecessor-body");
     box.className = "voice-body is-clamped mood-" + (mood || "intro");
     box.innerHTML = text;
-    const toggle = $("#predecessor-toggle");
-    if (toggle) {
-      toggle.textContent = "Show more";
-      requestAnimationFrame(() => {
-        toggle.hidden = box.scrollHeight <= box.clientHeight + 2;
-      });
-    }
+    SACore.fitNote(box, $("#predecessor-toggle"));
   }
 
   // Resolve a concept id (e.g. "orient_header") to its display name by scanning
@@ -248,10 +242,10 @@
         kind === "select_cell"   ? $("#sheet").querySelector("td.cell-selected") :
         kind === "select_option" ? $("#sheet").querySelector(".option-card.option-selected") :
                                    $("#sheet").querySelector("tr.selected");
-      Celebrate.tap(target);
       renderPredecessor(WAVE.feedback.win, "win");
       setFeedback(status.win || "Nailed it.", "good");
       $("#sheet").classList.add("locked");
+      Celebrate.tap(target);
       const isLast = state.index + 1 >= WAVES.length;
       setPrimary(isLast ? "Back to the start page" : "Next file", true);
       $("#slice-note").hidden = !isLast;
@@ -303,6 +297,7 @@
 
   // wire the static job-screen controls once
   window.addEventListener("DOMContentLoaded", () => {
+    SACore.watchRail($("#job-screen .rail"));
     $("#help-btn").addEventListener("click", askForHelp);
     $("#primary").addEventListener("click", submit);
     // Restart file — replay the current job file from the top.

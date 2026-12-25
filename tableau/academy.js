@@ -104,6 +104,7 @@
         </section>
       </div>`;
 
+    SACore.watchRail($(SCREEN).querySelector(".rail"));
     $("#a-primary").addEventListener("click", onPrimary);
     // Restart module — replay the current module from its intro.
     $("#a-restart").addEventListener("click", () => jumpToLesson(lessonIdx));
@@ -117,7 +118,7 @@
     // Steps & context disclosure: open on desktop, collapsed on narrow screens
     // so the rail isn't a wall of text on mobile. The ask + directive stay out.
     const more = $("#a-brief-more");
-    if (more) more.open = !isNarrow();
+    if (more) more.open = !SACore.isPhone();
     // Sam's voice clamps to a few lines with a "Show more" toggle.
     $("#a-voice-toggle").addEventListener("click", () => {
       const v = $("#a-voice");
@@ -125,9 +126,6 @@
       $("#a-voice-toggle").textContent = clamped ? "Show more" : "Show less";
     });
   }
-
-  const isNarrow = () =>
-    typeof window.matchMedia === "function" && window.matchMedia("(max-width: 720px)").matches;
 
   function setOrientation() {
     $("#phase-chip").textContent = "Onboarding";
@@ -247,6 +245,7 @@
     clearFeedback();
     $("#a-sheet").classList.remove("locked");
     $("#a-help").hidden = true;
+    SACore.placeQuestion($("#a-sheet"));
     helpShown = false;
     renderStepper();
 
@@ -299,6 +298,7 @@
       workHint("Just look, nothing to click yet");
       feedback(lesson.teach.callout, "neutral");
       primary("Got it, let me try");
+      SACore.showStep($("#academy-screen .voice-lead"));
       return;
     }
 
@@ -364,6 +364,8 @@
         workHint("click a row number");
       }
 
+      SACore.placeQuestion($("#a-sheet"), rep.task, rep.prompt);
+
       // Push help: in guided the hint is shown for free; in solo it's offered.
       $("#a-help").hidden = false;
       const list = $("#a-help-list");
@@ -377,6 +379,8 @@
         $("#a-help-btn").innerHTML = SACore.art("light_bulb") + " Need a hint?";
       }
       primary("Confirm", false);
+      const q = $("#academy-screen .ask-here");
+      SACore.showStep(q.nextElementSibling === $("#a-sheet") ? q : $("#a-sheet"), q);
       if (window.DEV_AUTOREVEAL) devReveal();
       return;
     }
@@ -400,6 +404,7 @@
       workHint("");
       feedback("Skill learned: " + lesson.concept.name, "good");
       primary(hasNextLesson ? "Next module" : "Head to the job");
+      SACore.showStep($("#academy-screen .voice-lead"));
       // Tier 3: module-complete chime + toast + soft confetti.
       Celebrate.moduleDone(`${SACore.art("graduation_cap")} Module ${lesson.day} done: ${lesson.concept.name}`);
       return;
@@ -427,10 +432,10 @@
           kind === "select_column" ? $("#a-sheet").querySelector("th.col-selected")  :
           kind === "select_option" ? $("#a-sheet").querySelector(".option-card.option-selected") :
                                      $("#a-sheet").querySelector("tr.selected");
-        Celebrate.tap(target);
         lockSheet();
         voice(rep.praise);
         feedback(rep.praise, "good");
+        Celebrate.tap(target);
         if (repIndex + 1 < lesson.practice.length) {
           primary("Next one"); stage = "practice-advance";
         } else {
@@ -460,6 +465,7 @@
     if (stage === "outro") {
       if (lessonIdx + 1 < LESSONS.length) {
         jumpToLesson(lessonIdx + 1);
+        SACore.showStep($("#academy-screen .stage"));
       } else {
         // Tier 4: graduation fanfare BEFORE handing off to the Job.
         Celebrate.graduate(SACore.art("party_popper") + " Onboarding complete. Welcome to the job");
@@ -473,14 +479,7 @@
   function voice(html) {
     const v = $("#a-voice");
     v.innerHTML = html;
-    // Re-clamp on each new line, then reveal the toggle only if it overflows.
-    v.classList.add("is-clamped");
-    const toggle = $("#a-voice-toggle");
-    toggle.textContent = "Show more";
-    // Measure after layout: scrollHeight > clientHeight means there's hidden text.
-    requestAnimationFrame(() => {
-      toggle.hidden = v.scrollHeight <= v.clientHeight + 2;
-    });
+    SACore.fitNote(v, $("#a-voice-toggle"));
   }
   function workHint(t) { $("#a-work-hint").textContent = t; }
   function primary(text, enabled) {

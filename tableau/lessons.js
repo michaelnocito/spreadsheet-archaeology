@@ -106,7 +106,7 @@ const LESSONS = [
         mode: "guided",
         kind: "select_option",
         task: "Which shelf makes the bars get <b>taller or shorter</b> based on a number?",
-        prompt: "You want bar height to reflect SUM(Sales). The answer is highlighted below so you can see where it lives.",
+        prompt: "You want bar height to reflect SUM(Sales). The answer is highlighted so you can see where it lives.",
         hint: "Bar height is the <i>vertical</i> axis. Which shelf controls vertical?",
         artifact: {
           kind: "viz",
@@ -191,7 +191,7 @@ const LESSONS = [
         mode: "guided",
         kind: "select_option",
         task: "Which of these fields is a <b>measure</b> (a number you'd add up)?",
-        prompt: "Use the colors in the Data pane below. The answer is highlighted so you can connect color to type.",
+        prompt: "Use the colors in the Data pane. The answer is highlighted so you can connect color to type.",
         hint: "A measure is green and gets aggregated. Which of these is a quantity you'd sum, not a category you'd group by?",
         artifact: {
           kind: "viz",
@@ -279,7 +279,7 @@ const LESSONS = [
         mode: "guided",
         kind: "select_option",
         task: "To get <b>one bar per Category</b>, where does the <b>Category</b> field go?",
-        prompt: "You want categories spread across the bottom. The shelf that does that is highlighted below.",
+        prompt: "You want categories spread across the bottom. The shelf that does that is highlighted.",
         hint: "Categories across the bottom = the horizontal axis. Which shelf is that?",
         artifact: {
           kind: "viz",
@@ -532,7 +532,7 @@ const LESSONS = [
         mode: "guided",
         kind: "select_option",
         task: "You're comparing total sales across <b>8 product categories</b>. Pie or bar?",
-        prompt: "Think about what the eye can actually read. The reference below shows the cleaner option.",
+        prompt: "Think about what the eye can actually read. The reference shows the cleaner option.",
         hint: "Eight slices of a pie means comparing eight angles. Eight bars means comparing eight lengths. Which is easier?",
         artifact: {
           kind: "viz",
@@ -611,7 +611,7 @@ const LESSONS = [
         mode: "guided",
         kind: "select_option",
         task: "You only want the view to show the <b>West</b> region. Where does Region go?",
-        prompt: "The shelf that limits what's shown is highlighted below.",
+        prompt: "The shelf that limits what's shown is highlighted.",
         hint: "You're not setting an axis or a color. You're choosing which rows are allowed into the view.",
         artifact: {
           kind: "viz",
@@ -690,7 +690,7 @@ const LESSONS = [
         mode: "guided",
         kind: "select_option",
         task: "Your chart is titled <b>\"Sheet 1\"</b>. What's the best fix?",
-        prompt: "The reference below shows what a good title looks like. Pick the same approach.",
+        prompt: "The reference shows what a good title looks like. Pick the same approach.",
         hint: "A title should tell the reader what they're looking at, ideally the takeaway, in plain words.",
         artifact: {
           kind: "viz",

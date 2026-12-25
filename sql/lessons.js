@@ -115,7 +115,7 @@ const LESSONS = [
         mode: "guided",
         kind: "select_option",
         task: "Which part of the query names the <b>table</b> the data comes from?",
-        prompt: "Read the query below. The answer is highlighted so you can connect the word to the job it does.",
+        prompt: "Read the query. The answer is highlighted so you can connect the word to the job it does.",
         hint: "One clause picks columns, one picks the table. Which keyword means \"from this table\"?",
         artifact: {
           kind: "query",
@@ -291,7 +291,7 @@ const LESSONS = [
       {
         mode: "solo",
         kind: "select_option",
-        task: "Given the table below, how many rows does <code>WHERE amount &gt; 100</code> return?",
+        task: "Given the amounts in the table, how many rows does <code>WHERE amount &gt; 100</code> return?",
         prompt: "No highlight. Read the amounts and count the ones strictly greater than 100.",
         hint: "\"Greater than\" is strict: exactly 100 does NOT pass > 100.",
         artifact: {

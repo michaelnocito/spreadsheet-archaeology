@@ -13,9 +13,13 @@
 html{scroll-padding-top:calc(var(--toph,110px) + 12px)}
 html{font-synthesis:style}
 html body{font-size:16px;line-height:1.5}
+/* Browsers give form controls their own font and links their own blue. */
+button,input,select,textarea{font-family:inherit}
+a,.sn-foot .sn-legal a{color:var(--accent-d)}
 html h1,html h2,html h3{font-weight:700;letter-spacing:-.02em;color:var(--ink)}
 html h1{font-weight:800;letter-spacing:-.03em}
-code,.filename,.tab-name{font-family:var(--mono);font-size:.94em}
+code{font-family:var(--mono);font-size:.94em}
+.filename,.tab-name{font-family:inherit;font-weight:600}
 code{background:var(--chip);padding:1px 5px;border-radius:6px}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid #1aa3c7!important;outline-offset:2px}
@@ -54,7 +58,10 @@ h1:focus,h1:focus-visible{outline:none!important}
 .mark.done::after,.stepper .is-done .step-num::after,.feedback.good::before{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
 
 /* cards: flat, rounded, no side stripes */
-.rail{top:calc(var(--toph,110px) + 12px);max-height:calc(100vh - var(--toph,110px) - 28px)}
+/* The left column never scrolls inside itself. When it fits it sticks under the
+   bar; when it is taller than the window it scrolls with the page until its last
+   line shows, then sticks there. --railh is set by SACore.watchRail. */
+.rail{top:min(var(--toph,110px) + 12px,100vh - var(--railh,0px) - 16px);max-height:none;overflow:visible;padding-right:0}
 .brief-card,.brief-card.brief-job{border:1px solid var(--line);padding:18px}
 .brief-eyebrow,.brief-card.brief-job .brief-eyebrow{font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--accent-d)}
 .brief-card.brief-job .brief-eyebrow{color:var(--job-d)}
@@ -86,6 +93,15 @@ h1:focus,h1:focus-visible{outline:none!important}
 .voice-body{border-left:0;padding:0;font-size:16px;color:var(--ink)}
 .voice-body i{color:inherit}
 .voice-toggle{min-height:44px;font-size:14px}
+/* is-clamped is only on a note that is too long to show: fade the cut line. */
+.voice-body.is-clamped{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 1.6em),transparent 100%);mask-image:linear-gradient(180deg,#000 calc(100% - 1.6em),transparent 100%)}
+/* the question again, next to the choices: phones only (shown further down) */
+.ask-here{display:none}
+.ask-here p{margin:0}
+.ask-here-do{font-size:17px;line-height:1.35;font-weight:700}
+.ask-here-do b{color:var(--accent-d)}
+.ask-here-more{margin-top:6px!important;font-size:15px}
+#job-screen .ask-here{background:var(--job-soft)}#job-screen .ask-here-do b{color:var(--job-d)}
 .voice.voice-lead{border-radius:0!important}
 
 /* work area */
@@ -112,7 +128,8 @@ h1:focus,h1:focus-visible{outline:none!important}
 .merged-title{background:var(--warm-bg);font-style:normal}
 .options{margin:0;padding:12px}
 .sheet>.options:first-child{padding:0}
-.sheet:has(>.options:first-child){border:0;border-radius:0}
+.sheet:has(>.options:first-child),.sheet:has(>.ask-here:first-child){border:0;border-radius:0}
+.sheet>.ask-here:first-child+.options{padding:0}
 .option-card{border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-height:52px}
 .option-card:hover{border-color:var(--edge);background:var(--softer)}
 .option-label{font-size:16px;font-weight:700}.option-note{font-size:14px}
@@ -176,16 +193,21 @@ h1:focus,h1:focus-visible{outline:none!important}
 
 /* celebrations */
 .fx-toast,.fx-toast.big{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:999px;font-size:15px}
-.fx-pulse{border-color:var(--good);border-radius:14px}
+/* The ring keeps the size of the thing it circles, so it never crosses the words
+   inside it and its glow stays in the gap to the next choice. */
+.fx-pulse{border-color:var(--good);box-shadow:none}
+@keyframes fxPulse{0%{opacity:0;box-shadow:0 0 0 0 rgba(47,107,15,.3)}25%{opacity:1}100%{opacity:0;box-shadow:0 0 0 5px rgba(47,107,15,0)}}
 
 /* SQL console: light, soft, with the app's own colors */
 .sqlq,.viz{border-radius:18px;box-shadow:none;margin:0}
 .sheet:has(>.sqlq),.sheet:has(>.viz){border:0;border-radius:0}
 .sheet:has(>.sqlq) .options,.sheet:has(>.viz) .options{padding:14px 0 0}
-.sqlq-bar{font-family:var(--mono);font-size:14px;color:var(--ink)}
+.sqlq-bar{font-family:inherit;font-size:14px;color:var(--ink)}
 .sqlq-dot,.viz-dot{display:none}
 .sqlq-caption{font-size:14px;font-style:normal;padding-top:12px}
 .sqlq-code{margin:12px;border-radius:14px;background:#f3f8fb;color:var(--ink);font-family:var(--mono);font-size:15px}
+/* the chip padding on every <code> pushed only the first line of a query right */
+.sqlq-code code{padding:0;border-radius:0}
 .sqlq-kw{color:var(--accent-d)}.sqlq-str{color:#8f1d36}
 .sqlq-result{overflow-x:auto}
 .sqlq-result-label{font-size:13px}.sqlq-result-note{font-size:14px;color:var(--ink)}
@@ -197,6 +219,7 @@ h1:focus,h1:focus-visible{outline:none!important}
 /* Tableau mockup: readable type, blue and green pills kept because they teach */
 .viz{font-size:14px}
 .viz-titlebar{font-family:inherit;font-weight:700;font-size:15px;color:var(--ink);padding:10px 14px}
+.viz-axis-y{font-family:inherit}
 .viz-pane-head,.viz-marks-head,.viz-shelf-label{font-size:12px;text-transform:none;letter-spacing:0}
 .viz-pane-label,.viz-marks-btns span,.viz-axis-y,.viz-bar-col span,.viz-cats span,.viz-mark-on{font-size:12px}
 .viz-pill,.viz-marks-type{font-size:13px}
@@ -220,6 +243,10 @@ h1:focus,h1:focus-visible{outline:none!important}
   .rail{top:auto;max-height:none}
   .brief-card,.voice-lead{max-height:none!important;overflow:visible!important}
   .work{padding:14px}
+  .ask-here{display:block;margin:0 0 12px;padding:13px 14px;border-radius:16px;background:var(--soft)}
+  .sheet>.ask-here:not(:first-child){margin:12px 10px 0}
+  .sheet:has(>.sqlq)>.ask-here,.sheet:has(>.viz)>.ask-here{margin:14px 0 0!important}
+  .stage:has(.ask-here) .rail .brief-task{display:none}
   .welcome{margin-top:14px;padding:0 12px}
   .welcome-card{padding:18px 16px}
   .welcome-title{gap:14px}
